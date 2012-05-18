@@ -11,10 +11,10 @@ the [Cedexis portal](https://portal.cedexis.com/) by navigating to
 
 # Contents
 
-* [Get started|wheretobegin] with your first Openmix application
-    * [Windows setup|windows]
-    * [Mac OS X setup|mac]
-    * [Linux setup|linux]
-* Take an in-depth look at [Writing Openmix Applications|writingapplications]
-* [Browse the Openmix API|api]
+* [Get started](wheretobegin) with your first Openmix application
+    * [Windows setup](windows)
+    * [Mac OS X setup](mac)
+    * [Linux setup](linux)
+* Take an in-depth look at [Writing Openmix Applications](writingapplications)
+* [Browse the Openmix API](api)
 
