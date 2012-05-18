@@ -19,9 +19,9 @@ application behaves exactly as you expect.
 To install PHPUnit and its prerequesites, check the page describing how to set
 things up on your system:
 
-* [Windows setup](windows)
-* [Mac OS X setup](mac)
-* [Linux setup](linux)
+* [[Windows setup|windows]]
+* [[Mac OS X setup|mac]]
+* [[Linux setup|linux]]
 
 ## Getting Started
 
