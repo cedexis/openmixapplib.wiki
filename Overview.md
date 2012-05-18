@@ -5,7 +5,7 @@ by building on the examples in this library. Although this is meant as a basic
 walkthrough, some experience with PHP or a similar language will be useful.
 
 If you're looking for an in-depth look at writing Openmix applications from
-scratch, check out [Writing Openmix Applications|writingapplications].
+scratch, check out [Writing Openmix Applications](writingapplications).
 
 ## Before Getting Started
 
@@ -19,9 +19,9 @@ application behaves exactly as you expect.
 To install PHPUnit and its prerequesites, check the page describing how to set
 things up on your system:
 
-* [Windows setup|windows]
-* [Mac OS X setup|mac]
-* [Linux setup|linux]
+* [Windows setup](windows)
+* [Mac OS X setup](mac)
+* [Linux setup](linux)
 
 ## Getting Started
 
@@ -33,13 +33,13 @@ applications in the Openmix Application Library.
 We'll be exploring the basic performance and availability application for the
 rest of this tutorial. The two files we'll be looking at are: 
 
-* **perf-and-availability/app/OpenmixApplication.php** - the Openmix application
-* **perf-and-availability/tests/OpenmixApplicationTests.php** - the unit tests for
+* *perf-and-availability/app/OpenmixApplication.php* - the Openmix application
+* *perf-and-availability/tests/OpenmixApplicationTests.php* - the unit tests for
   the application
 
 Open a command window (cmd.exe or PowerShell, on Windows) and navigate to the
 tests directory.  Since you've already installed PHPUnit, you can run the test
-code now.  Here's the command to run the tests, followed by typical output::
+code now.  Here's the command to run the tests, followed by typical output
 
     $ phpunit OpenmixApplicationTests.php 
     PHPUnit 3.6.7 by Sebastian Bergmann.
@@ -236,7 +236,7 @@ Array
 ```
     
 This is important because attempting to select the 'blah' provider would be an
-error, triggering a fallback (see [Fallbacks](#Fallbacks).  Now the `$candidates`
+error, triggering a Fallback (see "Fallbacks" below).  Now the `$candidates`
 variable contains the round-trip time data to be used going forward.
 
 Another bit of defensive code appears beginning at line 56::
@@ -335,8 +335,7 @@ many real-world customer apps.
 
 ## Unit Testing
 
-Now have a look at
-[perf-with-availability/tests/OpenmixApplicationTests.php](https://github.com/cedexis/openmixapplib/blob/master/perf-and-availability/tests/OpenmixApplicationTests.php).
+Now have a look at perf-with-availability/tests/OpenmixApplicationTests.php.
 Although we can't really describe PHPUnit in great depth within the scope of
 this document, we will do a walkthrough of this file and describe what it's
 doing when you run PHPUnit against it.
