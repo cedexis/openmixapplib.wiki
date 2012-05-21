@@ -1,11 +1,12 @@
-# Overview
+# Your First Openmix Application
 
 This page describes a really quick and easy way to create a working application
 by building on the examples in this library. Although this is meant as a basic
 walkthrough, some experience with PHP or a similar language will be useful.
 
 If you're looking for an in-depth look at writing Openmix applications from
-scratch, check out [Writing Openmix Applications](writingapplications).
+scratch, check out
+[[Writing Openmix Applications|Writing-Openmix-Applications]].
 
 ## Before Getting Started
 
