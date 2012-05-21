@@ -11,7 +11,7 @@ the [Cedexis portal](https://portal.cedexis.com/) by navigating to
 
 # Contents
 
-* [[Write your first Openmix applicationGet started|Your-First-Openmix-Application]]
+* [[Write your first Openmix application|Your-First-Openmix-Application]]
 * Take an in-depth look at
   [[Writing Openmix Applications|Writing-Openmix-Applications]]
 * [[Browse the Openmix API|Openmix-API]]

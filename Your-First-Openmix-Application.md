@@ -237,7 +237,7 @@ Array
 ```
     
 This is important because attempting to select the 'blah' provider would be an
-error, triggering a Fallback (see "Fallbacks" below).  Now the `$candidates`
+error, triggering a [Fallback](#Fallbacks).  Now the `$candidates`
 variable contains the round-trip time data to be used going forward.
 
 Another bit of defensive code appears beginning at line 56::
@@ -647,7 +647,7 @@ This process of writing test code first, then updating production code to pass
 the unit tests is an example of
 [Test-Driven Development](http://en.wikipedia.org/wiki/Test-driven_development>).
 
-## Fallbacks
+## <a id="Fallbacks" /> Fallbacks
 
 The Fallback CNAME is a default response that can be returned for a few reasons:
  

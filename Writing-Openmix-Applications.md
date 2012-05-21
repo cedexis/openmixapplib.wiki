@@ -80,7 +80,7 @@ that come with your `OpenmixApplication` class.  These methods are completely
 empty by default, so there's really nothing to test.  However, it shows how
 you'll go about running the test suite as you go forward.
 
-At a command prompt, navigate into the `My Openmix Project\\tests` directory and
+At a command prompt, navigate into the `My Openmix Project/tests` directory and
 execute:
 
     $ phpunit --verbose OpenmixApplicationTests.php
