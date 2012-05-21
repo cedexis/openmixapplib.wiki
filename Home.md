@@ -9,7 +9,7 @@ Applications* cover the most common uses of Openmix and are configured through
 the [Cedexis portal](https://portal.cedexis.com/) by navigating to
 *Configuration > Openmix Applications*.
 
-# Contents
+# Next steps 
 
 * [[Write your first Openmix application|Your-First-Openmix-Application]]
 * Take an in-depth look at

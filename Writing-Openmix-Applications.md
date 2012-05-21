@@ -1,7 +1,5 @@
 # Writing Openmix Applications in PHP
 
-## Introduction
-
 This document describes the recommended method of developing custom Openmix
 applications.
 
@@ -136,7 +134,7 @@ response option.
 In the event that no provider is selected, Openmix will deliver the
 "fallback" CNAME that is configured when you upload or update the
 application in the Cedexis portal. For more information on fallbacks, see
-[["Fallbacks" in the overview|Your-First-Openmix-Application#Fallbacks]].
+[["Fallbacks" in the overview|Your-First-Openmix-Application#wiki-Fallbacks]].
 
 To ensure the most effective results and proper reporting, every execution
 path within the application object's `service` method should result in the
