@@ -20,7 +20,10 @@ generate_markdown($input_dir);
  */
 function generate_markdown($input_dir) {
     // Print the header of the file
-    print("# Openmix API for PHP\n\n");
+    $title = "Openmix API for PHP\n";
+    print_underline("=", $title, "\n");
+    print("Openmix API for PHP\n");
+    print_underline("=", $title);
 
     // Grab all the PHP files in the given directory 
     $filenames = glob($input_dir . DIRECTORY_SEPARATOR . "*.php");
@@ -42,28 +45,41 @@ function generate_markdown($input_dir) {
 
 }
 
+function print_underline($character, $value, $suffix = "\n\n") {
+    print(str_repeat($character, strlen($value)) . $suffix);
+}
+
 /**
  * Print an object to stdout.
  */
 function print_object($object) {
-    print("## " . $object["name"] . "\n\n");
+    print($object["name"] . "\n");
+    print_underline("=", $object["name"]);
     print($object["comment"] . "\n\n");
 
     $functions = $object["functions"];
     $consts = $object["consts"];
 
     if (count($functions) > 0) {
-        print("### Methods\n\n");
+        $title = "Methods\n";
+        print($title);
+        print_underline("-", $title);
         foreach ($functions as $f) {
-            print("#### " . $f["name"] . "(" . implode(", ", $f["params"]) . ")\n\n");
+            $title = $f["name"] . "(" . implode(", ", $f["params"]) . ")\n";
+            print($title);
+            print_underline("^", $title);
             print($f["comment"] . "\n\n");
         }
     }
 
     if (count($consts) > 0) {
-        print("### Constants\n\n");
+        $title = "Constants\n";
+        print($title);
+        print_underline("-", $title);
         foreach ($consts as $c) {
-            print("#### " . $c["name"] . "\n\n");
+            $title = $c["name"] . "\n";
+            print($title);
+            print_underline("^", $title);
             print($c["comment"] . "\n\n");
         }
     }
