@@ -107,12 +107,18 @@ function parse_tokens($filename, $tokens) {
                                     "comment" => $last_comment,
                                     "functions" => array(),
                                     "consts" => array());
+            // Reset last_comment in case we reach a token of interest which
+            // doesn't have it's own comment
+            $last_comment = "";
             $objects[] = $current_object;
         }
         elseif ($type == "T_CONST") {
             // Found a constant, add it to the list.
             $current_object["consts"][] = array("name" => parse_name($tokens),
                 "comment" => $last_comment);
+            // Reset last_comment in case we reach a token of interest which
+            // doesn't have it's own comment
+            $last_comment = "";
             $objects[count($objects) - 1] = $current_object;
         }
         elseif ($type == "T_FUNCTION") {
@@ -120,6 +126,9 @@ function parse_tokens($filename, $tokens) {
             $current_object["functions"][] = array("name" => parse_name($tokens),
                                                    "params" => parse_parameters($tokens),
                                                    "comment" => $last_comment);
+            // Reset last_comment in case we reach a token of interest which
+            // doesn't have it's own comment
+            $last_comment = "";
             $objects[count($objects) - 1] = $current_object;
         }
         elseif ($type == "T_DOC_COMMENT") {
