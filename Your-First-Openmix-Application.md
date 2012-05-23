@@ -34,8 +34,8 @@ applications in the Openmix Application Library.
 We'll be exploring the basic performance and availability application for the
 rest of this tutorial. The two files we'll be looking at are: 
 
-* *perf-and-availability/app/OpenmixApplication.php* - the Openmix application
-* *perf-and-availability/tests/OpenmixApplicationTests.php* - the unit tests for
+* *apps/perf-and-availability/app/OpenmixApplication.php* - the Openmix application
+* *apps/perf-and-availability/tests/OpenmixApplicationTests.php* - the unit tests for
   the application
 
 Open a command window (cmd.exe or PowerShell, on Windows) and navigate to the
@@ -72,7 +72,7 @@ statements in production code, just be sure to comment them out before
 uploading your app to our servers.
 
 But what is an Openmix app?  Let's look at
-perf-and-availability/app/OpenmixApplication.php from top to bottom.
+apps/perf-and-availability/app/OpenmixApplication.php from top to bottom.
 
 First notice the OpenmixApplication class declaration.  It encapsulates all of
 the app's business logic.  It implements the Lifecycle interface, which if you

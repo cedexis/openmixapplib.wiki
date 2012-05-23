@@ -32,7 +32,7 @@ to exercise them. The two files `app/OpenmixApplication.php` and
 
 Each application in the library comes with a suite of unit tests written to
 test the particular application. You can run these tests by navigating to
-the `openmixapplib/<app_name>/tests/` directory at the command prompt and
+the `openmixapplib/apps/<app_name>/tests/` directory at the command prompt and
 running the command
 
     $ phpunit --verbose OpenmixApplicationTests.php
@@ -48,7 +48,7 @@ at all.
 ### New Project Template
 
 To make it easy to begin working on a new Openmix application, a basic template
-is provided at `openmixapplib/template/`.  To start a new application, simply
+is provided at `openmixapplib/apps/template/`.  To start a new application, simply
 copy the template directory to a location of your choice.  Once copied, rename
 the new directory from "template" to something else, such as "My Openmix Project".
 We'll assume this is the name of your application's project directory through
