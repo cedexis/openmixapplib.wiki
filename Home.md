@@ -15,4 +15,6 @@ the [Cedexis portal](https://portal.cedexis.com/) by navigating to
 * Take an in-depth look at
   [[Writing Openmix Applications|Writing-Openmix-Applications]]
 * [[Browse the Openmix API|Openmix-API]]
+* [[Edit an existing application|Edit-an-Application]]
+* [[Add an application to the library|Add-an-Application]]
 
