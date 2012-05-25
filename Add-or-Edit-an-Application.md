@@ -1,5 +1,7 @@
 Community contributions to the Openmix application library are encouraged. We'd be delighted to receive your pull request.
 
+Documentation on [[getting started writing Openmix applications|Your-First-Openmix-Application]], [[the details of Openmix applications|Writing-Openmix-Applications]], and the [[Openmix API|Openmix-API]] are all available in this wiki.
+
 # Editing an existing application
 
 1. Start by [forking](http://help.github.com/fork-a-repo/) the Openmix application library through GitHub, if you haven't already
