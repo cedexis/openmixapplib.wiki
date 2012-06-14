@@ -243,6 +243,38 @@ declareResponseSignal($signal)
 
 Name a signal that you want to return via response->emitSignal
 
+EDNSProperties
+==============
+
+
+
+Constants
+----------
+
+MARKET
+^^^^^^^
+
+(string) ISO 10383 Market Identification Code of market in which the
+request's client is located
+
+COUNTRY
+^^^^^^^^
+
+(string) ISO 3166-1 alpha-2 code assigned to the country where the
+request's client is located
+
+ASN
+^^^^
+
+(integer) ASN (Autonomous System Number) assigned to the network of the
+request's origin
+
+ENABLE
+^^^^^^^
+
+This is a hack to 'turn on' edns for apps. Returns true at service if
+EDNS is enabled and we have an EDNS_IP set.
+
 FusionProperties
 ================
 
@@ -347,6 +379,56 @@ service($request, $response, $utilities)
 
 This function is called to handle each request.
 
+NewrelicProperties
+==================
+
+Contains constants used to make requests for Newrelic properties
+
+Example::
+
+     public function service($request, $response, $utilities)
+     {
+         $cpu = $request->newrelic(NewrelicProperties::CPU);
+     }
+
+Constants
+----------
+
+APDEX
+^^^^^^
+
+(real) Apdex value returned from Newrelic
+
+CPU
+^^^^
+
+(real) CPU value returned from Newrelic
+
+MEMORY
+^^^^^^^
+
+(real) Memory value returned from Newrelic
+
+ERRORS
+^^^^^^^
+
+(real) Errors value returned from Newrelic
+
+RESPONSE_TIME
+^^^^^^^^^^^^^^
+
+(real) Response time returned from Newrelic
+
+THROUGHPUT
+^^^^^^^^^^^
+
+(real) Throughput value returned from Newrelic
+
+DB
+^^^
+
+(real) DB value returned from Newrelic
+
 PulseProperties
 ===============
 
@@ -378,11 +460,7 @@ Example::
 SONAR
 ^^^^^^
 
-(real) A percentage of the number of Sonar pings that are positive.
 
-Example::
-
-     $data = $request->pulse(PulseProperties::SONAR);
 
 RadarProbeTypes
 ===============

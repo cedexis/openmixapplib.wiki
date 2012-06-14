@@ -6,7 +6,7 @@
  * Usage:
  *  
  *  $ cd openmixapplib.wiki
- *  $ php generate_api_docs.php ../openmixapplib/apps/template/api/ >Openmix-API.md
+ *  $ php generate_api_docs.php ../openmixapplib/apps/template/api/ >Openmix-API.rst
  */
 
 $input_dir = $argv[1];
