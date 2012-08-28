@@ -634,6 +634,11 @@ Examples::
 
      $dataArray = $request->ankeena(AnkeenaProperties::TOTAL_ACTIVE_CONNS);
 
+newrelic($newrelicProperty)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+
 alto($costFunction)
 ^^^^^^^^^^^^^^^^^^^^
 
