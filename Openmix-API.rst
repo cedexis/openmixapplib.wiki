@@ -272,8 +272,20 @@ request's origin
 ENABLE
 ^^^^^^^
 
-This is a hack to 'turn on' edns for apps. Returns true at service if
-EDNS is enabled and we have an EDNS_IP set.
+DEPRECATED
+
+This setting was previously used for enabling EDNS support. However,
+EDNS support is now enabled by default so this setting is replaced
+with `DISABLE`.
+
+Returns true in the `service` function if EDNS is enabled and we
+have an EDNS_IP set.
+
+DISABLE
+^^^^^^^^
+
+Disables EDNS support for an application. This can be used in the
+`init` method to disable the use of EDNS for the application.
 
 FusionProperties
 ================
