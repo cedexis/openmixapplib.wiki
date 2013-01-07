@@ -254,8 +254,28 @@ Constants
 MARKET
 ^^^^^^^
 
-(string) ISO 10383 Market Identification Code of market in which the
-request's client is located
+(string) A two-letter code identifying the geographic market where the
+request's client is located.
+
++------+---------------+
+| Code | Market        |
++======+===============+
+| NA   | North America |
++------+---------------+
+| OC   | Oceania       |
++------+---------------+
+| EU   | Europe        |
++------+---------------+
+| AS   | Asia          |
++------+---------------+
+| AF   | Africa        |
++------+---------------+
+| SA   | South America |
++------+---------------+
+
+Example::
+
+     $value = $request->geo(EDNSProperties::MARKET);
 
 COUNTRY
 ^^^^^^^^
