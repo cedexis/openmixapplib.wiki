@@ -318,7 +318,7 @@ Constants
 GB
 ^^^
 
-(real) The mount of content delivered by this provider since the beginning
+(real) The amount of content delivered by this provider since the beginning
 of the month.
 
 Example::
