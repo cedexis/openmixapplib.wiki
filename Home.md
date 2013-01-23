@@ -24,3 +24,7 @@ the [Cedexis portal](https://portal.cedexis.com/) by navigating to
   [[Writing Openmix Applications|Writing-Openmix-Applications]]
 * [[Browse the Openmix API|Openmix-API]]
 * [[Add or edit an existing application|Add-or-Edit-an-Application]]
+
+# Example 3rd Party Integration
+
+* [[AppDynamics|AppDynamics-Integration]]
