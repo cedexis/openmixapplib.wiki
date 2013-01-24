@@ -50,7 +50,7 @@ The value we are interested in is "current" and this is the one we will use in t
 
 		watch -n 1 dig +short __your_openmix_cname__.cdx.cedexis.net
 
-6. Create a Custom platform with an alias of "appdynamics_a" with Sonar Load configured to a URL similar to (Note: the basica auth credentials passed in the URL):
+6. Create a Custom platform with an alias of "appdynamics_a" with Sonar Load configured to a URL similar to (Note: the basic auth credentials passed in the URL):
 
 		  http://username:password@cedexis.saas.appdynamics.com/controller/rest/applications/_Your_App_Identifier_/metric-data?output=JSON&metric-path=Application%20Infrastructure%20Performance%7C_Your_App_Identifier_%7CJVM%7CProcess%20CPU%20Burnt%20(ms/min)&time-range-type=BEFORE_NOW&duration-in-mins=15
 
