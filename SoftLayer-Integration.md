@@ -43,7 +43,7 @@ Let's get started!
 
 3. Create Application > PHP
 
-5. Upload this [OpenmixApplication.php](https://github.com/cedexis/openmixapplib/blob/master/apps/apm-softlayer/app/OpenmixApplication.php) as a new Application
+5. Upload this [OpenmixApplication.php](https://github.com/cedexis/openmixapplib/blob/master/apps/softlayer/app/OpenmixApplication.php) as a new Application
 
 6. Create a Custom platform with an alias of "softlayer_a" with Sonar Load configured to a URL similar to (Note: the basic auth credentials username and api_key are passed in the URL)
 
