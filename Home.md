@@ -28,3 +28,4 @@ the [Cedexis portal](https://portal.cedexis.com/) by navigating to
 # Example 3rd Party Integration
 
 * [[AppDynamics|AppDynamics-Integration]]
+* [[Softlayer|Softlayer-Integration]]
