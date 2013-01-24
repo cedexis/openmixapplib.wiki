@@ -1,8 +1,8 @@
-# Softlayer Integration
+# SoftLayer Integration
 
 This document refers to this [Openmix app](https://github.com/cedexis/openmixapplib/tree/master/apps/softlayer)
 
-In this example, we will be using the current Network status to allow OpenMix to switch between hosts on an hourly compute instance. In a "real world" case you might want to interact with bare metal or more permanent instances, please refer to [Softlayer's public API](http://sldn.softlayer.com/reference/services/) for more details.
+In this example, we will be using the current Network status to allow OpenMix to switch between hosts on an hourly compute instance. In a "real world" case you might want to interact with bare metal or more permanent instances, please refer to [SoftLayer's public API](http://sldn.softlayer.com/reference/services/) for more details.
 
 Softlayer exposes the status of the primary network component of your virtual server via their REST API:
  
@@ -24,13 +24,13 @@ Softlayer exposes the status of the primary network component of your virtual se
 	    "primaryIpAddress": "xx.xx.xxx.xx"
 	}
 	
-We're going to write our OpenMix app based on the "status" variable. If it is set as anything other than ACTIVE, we will remove the provider from the available providers.   
+We're going to write our Openmix app based on the "status" variable. If it is set as anything other than ACTIVE, we will remove the provider from the available providers.   
 
 Let's get started!
 
 ### Assumptions
 
-* You have a Softlayer Account
+* You have a SoftLayer Account
 * You have at least 2 servers provisioned
 * You have setup a user and granted the necessary permissions to access those servers
 * You have granted this user API access and got an API key
