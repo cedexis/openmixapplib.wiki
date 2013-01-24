@@ -4,7 +4,7 @@ This document refers to this [Openmix app](https://github.com/cedexis/openmixapp
 
 In this example, we will be using the current Network status to allow Openmix to switch between hosts on an hourly compute instance. In a "real world" case you might want to interact with bare metal or more permanent instances, please refer to [SoftLayer's public API](http://sldn.softlayer.com/reference/services/) for more details.
 
-Softlayer exposes the status of the primary network component of your virtual server via their REST API:
+SoftLayer exposes the status of the primary network component of your virtual server via their REST API:
  
 	curl -u username:api_key https://api.softlayer.com/rest/v3/SoftLayer_Virtual_Guest/xxxxx/PrimaryNetworkComponent.json
 
