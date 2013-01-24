@@ -1,6 +1,6 @@
 # Softlayer Integration
 
-This document refers to this [Openmix app](https://github.com/cedexis/openmixapplib/tree/master/apps/apm-softlayer)
+This document refers to this [Openmix app](https://github.com/cedexis/openmixapplib/tree/master/apps/softlayer)
 
 In this example, we will be using the current Network status to allow OpenMix to switch between hosts on an hourly compute instance. In a "real world" case you might want to interact with bare metal or more permanent instances, please refer to [Softlayer's public API](http://sldn.softlayer.com/reference/services/) for more details.
 
