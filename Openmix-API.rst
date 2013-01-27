@@ -154,31 +154,6 @@ Example::
 
      $value = $request->ankeena(AnkeenaProperties::TOTAL_TUNNEL_ACTIVE_CONNS);
 
-BgpProperties
-=============
-
-
-
-Constants
-----------
-
-NEXT_HOP
-^^^^^^^^^
-
-The value of the next hop in the bgp feed.
-
-Example::
-
-     $value = $request->bgp(BgpProperties::NEXT_HOP);
-
-COMMUNITY
-^^^^^^^^^^
-
-The bgp community string
-
-Example::
-
-     $value = $request->bgp(BgpProperties::COMMUNITY);
 
 Configuration
 =============
@@ -222,11 +197,6 @@ response basis.
 Example::
 
      $config->declareResponseOption('provider_a', 'a.example.com', 60);
-
-declareAltoCostFunction($costFunction, $type, $who)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Name an alto cost function
 
 
 declareReasonCode($code)
@@ -633,13 +603,7 @@ Examples::
      $market = $request->geo(GeoProperties::MARKET);
      $asn = $request->geo(GeoProperties::ASN);
 
-bgp($bgpProperty)
-^^^^^^^^^^^^^^^^^^
 
-
-Examples::
-
-     $value = $request->bgp(BgpProperties::NEXT_HOP);
 
 pulse($pulseProperty)
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -670,14 +634,6 @@ newrelic($newrelicProperty)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 
-
-alto($costFunction)
-^^^^^^^^^^^^^^^^^^^^
-
-
-Examples::
-
-     $costMap = $request->alto('myFunction');
 
 RequestProperties
 =================
