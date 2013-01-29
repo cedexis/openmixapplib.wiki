@@ -154,7 +154,6 @@ Example::
 
      $value = $request->ankeena(AnkeenaProperties::TOTAL_TUNNEL_ACTIVE_CONNS);
 
-
 Configuration
 =============
 
@@ -176,7 +175,7 @@ declareInput($what, $who)
 $what -> a property from one of the properties API objects
 $who -> a comma separated list of providers of interest for this type
 
-If $what is from RequestProperties, GeoProperties, or BGPProperties
+If $what is from RequestProperties or GeoProperties
 then it is about the current request and needs no qualifiers.  If it
 is from another properties object, then it needs a qualifier to indicate
 which providers it applies to.
@@ -197,7 +196,6 @@ response basis.
 Example::
 
      $config->declareResponseOption('provider_a', 'a.example.com', 60);
-
 
 declareReasonCode($code)
 ^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -288,7 +286,7 @@ Constants
 GB
 ^^^
 
-(real) The amount of content delivered by this provider since the beginning
+(real) The mount of content delivered by this provider since the beginning
 of the month.
 
 Example::
@@ -603,8 +601,6 @@ Examples::
      $market = $request->geo(GeoProperties::MARKET);
      $asn = $request->geo(GeoProperties::ASN);
 
-
-
 pulse($pulseProperty)
 ^^^^^^^^^^^^^^^^^^^^^^
 
@@ -690,6 +686,11 @@ IP
 Example::
 
      $value = $request->request(RequestProperties::IP);
+
+WORKERID
+^^^^^^^^^
+
+
 
 Response
 ========
