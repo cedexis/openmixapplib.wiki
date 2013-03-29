@@ -97,13 +97,13 @@ COUNTRY
 ^^^^^^^^
 
 (string) ISO 3166-1 alpha-2 code assigned to the country where the
-request's client is located
+request's client is located. Will always appear in upper case
 
 ASN
 ^^^^
 
 (integer) ASN (Autonomous System Number) assigned to the network of the
-request's origin
+request's origin. Will always appear in upper case
 
 ENABLE
 ^^^^^^^
@@ -162,7 +162,7 @@ MARKET
 ^^^^^^^
 
 (string) A two-letter code identifying the geographic market where the
-request's nameserver is located.
+request's nameserver is located. Always appears in upper case
 
 +------+---------------+
 | Code | Market        |
@@ -188,11 +188,11 @@ COUNTRY
 ^^^^^^^^
 
 (string) ISO 3166-1 alpha-2 code assigned to the country where the
-request's nameserver is located.  See
+request's nameserver is located.  Always appears in upper case. See
 `Wikipedia <http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements>`_.
 
 Example::
-
+     //NOTE - string value is upper case
      $value = $request->geo(GeoProperties::COUNTRY);
 
 ASN
