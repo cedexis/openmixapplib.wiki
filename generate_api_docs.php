@@ -46,7 +46,7 @@ function generate_markdown($input_dir) {
 }
 
 function print_underline($character, $value, $suffix = "\n\n") {
-    print(str_repeat($character, strlen($value)) . $suffix);
+    print(str_repeat($character, strlen(trim($value))) . $suffix);
 }
 
 /**
