@@ -70,8 +70,8 @@ Constants
 MARKET
 ^^^^^^^
 
-(string) A two-letter code identifying the geographic market where the
-request's client is located.
+*(string)* A two-letter code identifying the geographic market where the
+request's client is located.  **Always upper case.**
 
 +------+---------------+
 | Code | Market        |
@@ -96,14 +96,14 @@ Example::
 COUNTRY
 ^^^^^^^^
 
-(string) ISO 3166-1 alpha-2 code assigned to the country where the
-request's client is located. Will always appear in upper case
+*(string)* ISO 3166-1 alpha-2 code assigned to the country where the
+request's client is located.  **Always upper case.**
 
 ASN
 ^^^^
 
-(integer) ASN (Autonomous System Number) assigned to the network of the
-request's origin. Will always appear in upper case
+*(integer)* ASN (Autonomous System Number) assigned to the network of the
+request's origin.
 
 ENABLE
 ^^^^^^^
@@ -134,7 +134,7 @@ Constants
 GB
 ^^^
 
-(real) The mount of content delivered by this provider since the beginning
+*(real)* The mount of content delivered by this provider since the beginning
 of the month.
 
 Example::
@@ -144,7 +144,7 @@ Example::
 MBPS
 ^^^^^
 
-(real) The rate of content being delivered by this provider right now.
+*(real)* The rate of content being delivered by this provider right now.
 
 Example::
 
@@ -161,8 +161,8 @@ Constants
 MARKET
 ^^^^^^^
 
-(string) A two-letter code identifying the geographic market where the
-request's nameserver is located. Always appears in upper case
+*(string)* A two-letter code identifying the geographic market where the
+request's nameserver is located.  **Always upper case.**
 
 +------+---------------+
 | Code | Market        |
@@ -187,18 +187,19 @@ Example::
 COUNTRY
 ^^^^^^^^
 
-(string) ISO 3166-1 alpha-2 code assigned to the country where the
-request's nameserver is located.  Always appears in upper case. See
-`Wikipedia <http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements>`_.
+*(string)* ISO 3166-1 alpha-2 code assigned to the country where the
+request's nameserver is located.  **Always upper case.**
+
+See `Wikipedia <http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements>`_.
 
 Example::
-     //NOTE - string value is upper case
+
      $value = $request->geo(GeoProperties::COUNTRY);
 
 ASN
 ^^^^
 
-(integer) ASN (Autonomous System Number) assigned to the network of the
+*(integer)* ASN (Autonomous System Number) assigned to the network of the
 request's origin.
 
 Example::
@@ -245,37 +246,37 @@ Constants
 APDEX
 ^^^^^^
 
-(real) Apdex value returned from Newrelic
+*(real)* Apdex value returned from Newrelic
 
 CPU
 ^^^^
 
-(real) CPU value returned from Newrelic
+*(real)* CPU value returned from Newrelic
 
 MEMORY
 ^^^^^^^
 
-(real) Memory value returned from Newrelic
+*(real)* Memory value returned from Newrelic
 
 ERRORS
 ^^^^^^^
 
-(real) Errors value returned from Newrelic
+*(real)* Errors value returned from Newrelic
 
 RESPONSE_TIME
 ^^^^^^^^^^^^^^
 
-(real) Response time returned from Newrelic
+*(real)* Response time returned from Newrelic
 
 THROUGHPUT
 ^^^^^^^^^^^
 
-(real) Throughput value returned from Newrelic
+*(real)* Throughput value returned from Newrelic
 
 DB
 ^^^
 
-(real) DB value returned from Newrelic
+*(real)* DB value returned from Newrelic
 
 PulseProperties
 ===============
@@ -288,7 +289,7 @@ Constants
 LOAD
 ^^^^^
 
-(string) Contains the contents of a file that the provider loads
+*(string)* Contains the contents of a file that the provider loads
 periodically.  This may be used for dynamic configuration of an
 Openmix application.
 
@@ -299,7 +300,7 @@ Example::
 LIVE
 ^^^^^
 
-(real) A percentage of the number of Sonar pings that are positive.
+*(real)* A percentage of the number of Sonar pings that are positive.
 
 Example::
 
@@ -318,87 +319,597 @@ RadarProbeTypes
 Constants
 ----------
 
-AVAILABILITY
-^^^^^^^^^^^^^
+SSL_NAV_REDIRECT
+^^^^^^^^^^^^^^^^^
 
-(real) Percentage of successful visits; returns a number from 0-100
+*(real)* Redirect time measured using the Navigation Timing API for requests
+over HTTPS.
+
+Defined as: fetchStart - navigationStart
 
 Example::
 
-     $value = $request->radar(RadarProbeTypes::AVAILABILITY);
+     $value = $request->radar(RadarProbeTypes::SSL_NAV_REDIRECT);
+
+RTMP_PLAYBACK_KBPS
+^^^^^^^^^^^^^^^^^^^
+
+*(real)* Playback bitrate for RTMP.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::RTMP_PLAYBACK_KBPS);
+
+HTTP_NAV_PAGELOAD
+^^^^^^^^^^^^^^^^^^
+
+*(real)* Total page load time measured using the Navigation Timinig API.
+
+Defined as: loadEventEnd - navigationStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_NAV_PAGELOAD);
+
+HTTP_NAV_REDIRECT
+^^^^^^^^^^^^^^^^^^
+
+*(real)* Redirect time measured using the Navigation Timinig API.
+
+Defined as: fetchStart - navigationStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_NAV_REDIRECT);
+
+HTTP_NAV_DNSLOOKUP
+^^^^^^^^^^^^^^^^^^^
+
+*(real)* DNS lookup time measured using the Navigation Timinig API.
+
+Defined as: domainLookupEnd - domainLookupStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_NAV_DNSLOOKUP);
+
+HTTP_NAV_CONNECT
+^^^^^^^^^^^^^^^^^
+
+*(real)* Connect time measured using the Navigation Timinig API.
+
+Defined as: connectEnd - connectStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_NAV_CONNECT);
+
+HTTP_NAV_SEND
+^^^^^^^^^^^^^^
+
+*(real)* Send time measured using the Navigation Timinig API.
+
+Defined as: responseStart - requestStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_NAV_SEND);
+
+STREAM_AVAIL
+^^^^^^^^^^^^^
+
+*(real)* Percentage of successful visits for HTTP streaming requests; returns
+a number from 0-100.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::STREAM_AVAIL);
+
+HTTP_NAV_DOM
+^^^^^^^^^^^^^
+
+*(real)* DOM load time measured using the Navigation Timinig API.
+
+Defined as: domComplete - domLoading
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_NAV_DOM);
+
+HTTP_NAV_LOADEVENT
+^^^^^^^^^^^^^^^^^^^
+
+*(real)* Load event time measured using the Navigation Timinig API.
+
+Defined as: loadEventEnd - loadEventStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_NAV_LOADEVENT);
+
+HTTP_NAV_PAGELOAD_MOB
+^^^^^^^^^^^^^^^^^^^^^^
+
+*(real)* Total page load time measured using the Navigation Timinig API for
+mobile networks.
+
+Defined as: loadEventEnd - navigationStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_NAV_PAGELOAD_MOB);
+
+HTTP_NAV_REDIRECT_MOB
+^^^^^^^^^^^^^^^^^^^^^^
+
+*(real)* Redirect time measured using the Navigation Timinig API for mobile
+networks.
+
+Defined as: fetchStart - navigationStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_NAV_REDIRECT_MOB);
+
+SSL_NAV_SEND
+^^^^^^^^^^^^^
+
+*(real)* Send time measured using the Navigation Timing API for requests over
+HTTPS.
+
+Defined as: responseStart - requestStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_NAV_SEND);
+
+SSL_NAV_RECEIVE
+^^^^^^^^^^^^^^^^
+
+*(real)* Receive time measured using the Navigation Timing API for requests
+over HTTPS.
+
+Defined as: responseEnd - responseStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_NAV_RECEIVE);
+
+SSL_NAV_DNSLOOKUP_MOB
+^^^^^^^^^^^^^^^^^^^^^^
+
+*(real)* DNS lookup time measured using the Navigation Timing API for
+requests over HTTPS on mobile networks.
+
+Defined as: domainLookupEnd - domainLookupStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_NAV_DNSLOOKUP_MOB);
+
+STREAM_PLAYBACK_KBPS
+^^^^^^^^^^^^^^^^^^^^^
+
+*(real)* Playback bitrate for HTTP streaming.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::STREAM_PLAYBACK_KBPS);
+
+SSL_NAV_PAGELOAD_MOB
+^^^^^^^^^^^^^^^^^^^^^
+
+*(real)* Total page load time measured using the Navigation Timinig API for
+requests over HTTPS on mobile networks.
+
+Defined as: loadEventEnd - navigationStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_NAV_PAGELOAD_MOB);
+
+SSL_NAV_REDIRECT_MOB
+^^^^^^^^^^^^^^^^^^^^^
+
+*(real)* Redirect time measured using the Navigation Timinig API for requests
+over HTTPS on mobile networks.
+
+Defined as: fetchStart - navigationStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_NAV_REDIRECT_MOB);
+
+HTTP_CUSTOM_MOB
+^^^^^^^^^^^^^^^^
+
+*(real)* Time to load a custom probe on mobile networks.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_CUSTOM_MOB);
+
+SSL_AVAIL_MOB
+^^^^^^^^^^^^^^
+
+*(real)* Percentage of successful visits for requests over HTTPS on mobile
+networks; returns a number from 0-100.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_AVAIL_MOB);
+
+HTTP_AVAIL_MOB
+^^^^^^^^^^^^^^^
+
+*(real)* Percentage of successful visits on mobile networks; returns a number
+from 0-100.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_AVAIL_MOB);
+
+HTTP_COLD_MOB
+^^^^^^^^^^^^^^
+
+*(real)* Time to connect and warm any CDN caches on mobile networks.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_COLD_MOB);
+
+HTTP_RTT_MOB
+^^^^^^^^^^^^^
+
+*(real)* Response time for mobile networks.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_RTT_MOB);
+
+HTTP_KBPS_MOB
+^^^^^^^^^^^^^^
+
+*(real)* Measures throughput time for large objects, generally 100KB, on
+mobile networks.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_KBPS_MOB);
+
+SSL_COLD_MOB
+^^^^^^^^^^^^^
+
+*(real)* Time to connect and warm any CDN caches for requests over HTTPS on
+mobile networks.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_COLD_MOB);
+
+SSL_RTT_MOB
+^^^^^^^^^^^^
+
+*(real)* Response time for requests over HTTPS on mobile networks.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_RTT_MOB);
+
+HTTP_COLD
+^^^^^^^^^^
+
+*(real)* Time to connect and warm any CDN caches.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_COLD);
 
 HTTP_RTT
 ^^^^^^^^^
 
-(real) Response time
+*(real)* Response time.
 
 Example::
 
      $value = $request->radar(RadarProbeTypes::HTTP_RTT);
 
+AVAILABILITY
+^^^^^^^^^^^^^
+
+*(real)* Percentage of successful visits; returns a number from 0-100.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::AVAILABILITY);
+
+AVAIL
+^^^^^^
+
+Synonym for RadarProbeTypes::AVAILABILITY.
+
 HTTP_CUSTOM
 ^^^^^^^^^^^^
 
-(real) Time to load a custom probe
+*(real)* Time to load a custom probe.
 
 Example::
 
      $value = $request->radar(RadarProbeTypes::HTTP_CUSTOM);
 
-HTTP_XL
-^^^^^^^^
-
-Not used.
-
-HTTP_KBPS
-^^^^^^^^^^
-
-(real) Measures throughput time for large objects, generally 100KB
-
-Example::
-
-     $value = $request->radar(RadarProbeTypes::HTTP_KBPS);
-
 RTMP_CONNECT
 ^^^^^^^^^^^^^
 
-(real) Internet streaming connect time
+*(real)* RTMP connect time.
 
 Example::
 
      $value = $request->radar(RadarProbeTypes::RTMP_CONNECT);
 
-RTMP_BUFFER
-^^^^^^^^^^^^
-
-(real) Internet streaming time to buffer
-
-Example::
-
-     $value = $request->radar(RadarProbeTypes::RTMP_BUFFER);
-
 RTMP_KBPS
 ^^^^^^^^^^
 
-(real) Internet streaming throughput
+*(real)* Throughput for RTMP.
 
 Example::
 
      $value = $request->radar(RadarProbeTypes::RTMP_KBPS);
 
+RTMP_BUFFER
+^^^^^^^^^^^^
+
+*(real)* Buffer events per minute for RTMP.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::RTMP_BUFFER);
+
+RTMP_AVAIL
+^^^^^^^^^^^
+
+*(real)* Percentage of successful visits for RTMP; returns a number from 0-100.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::RTMP_AVAIL);
+
+STREAM_BUFFER
+^^^^^^^^^^^^^^
+
+*(real)* Buffer events per minute for HTTP streaming.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::STREAM_BUFFER);
+
+SSL_NAV_CONNECT_MOB
+^^^^^^^^^^^^^^^^^^^^
+
+*(real)* Connect time measured using the Navigation Timinig API for requests
+over HTTPS on mobile networks.
+
+Defined as: connectEnd - connectStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_NAV_CONNECT_MOB);
+
+SSL_NAV_DOM
+^^^^^^^^^^^^
+
+*(real)* DOM load time measured using the Navigation Timinig API for requests
+over HTTPS.
+
+Defined as: domComplete - domLoading
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_NAV_DOM);
+
+SSL_NAV_RECEIVE_MOB
+^^^^^^^^^^^^^^^^^^^^
+
+*(real)* Receive time measured using the Navigation Timing API for requests
+over HTTPS on mobile networks.
+
+Defined as: responseEnd - responseStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_NAV_RECEIVE_MOB);
+
+SSL_NAV_LOADEVENT
+^^^^^^^^^^^^^^^^^^
+
+*(real)* Load event time measured using the Navigation Timinig API for
+requests over HTTPS.
+
+Defined as: loadEventEnd - loadEventStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_NAV_LOADEVENT);
+
+STREAM_PLAYBACK_KBPS_MOB
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+*(real)* Playback bitrate for HTTP streaming on mobile networks.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::STREAM_PLAYBACK_KBPS_MOB);
+
+HTTP_NAV_RECEIVE
+^^^^^^^^^^^^^^^^^
+
+*(real)* Receive time measured using the Navigation Timing API.
+
+Defined as: responseEnd - responseStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_NAV_RECEIVE);
+
+SSL_NAV_PAGELOAD
+^^^^^^^^^^^^^^^^^
+
+*(real)* Total page load time measured using the Navigation Timinig API for
+requests over HTTPS.
+
+Defined as: loadEventEnd - navigationStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_NAV_PAGELOAD);
+
+HTTP_NAV_LOADEVENT_MOB
+^^^^^^^^^^^^^^^^^^^^^^^
+
+*(real)* Load event time measured using the Navigation Timinig API on mobile
+networks.
+
+Defined as: loadEventEnd - loadEventStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_NAV_LOADEVENT_MOB);
+
+STREAM_KBPS_MOB
+^^^^^^^^^^^^^^^^
+
+*(real)* HTTP streaming throughput on mobile networks.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::STREAM_KBPS_MOB);
+
+HTTP_NAV_RECEIVE_MOB
+^^^^^^^^^^^^^^^^^^^^^
+
+*(real)* Receive time measured using the Navigation Timing API on mobile
+networks.
+
+Defined as: responseEnd - responseStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_NAV_RECEIVE_MOB);
+
+HTTP_NAV_SEND_MOB
+^^^^^^^^^^^^^^^^^^
+
+*(real)* Send time measured using the Navigation Timinig API on mobile networks.
+
+Defined as: responseStart - requestStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_NAV_SEND_MOB);
+
+HTTP_NAV_CONNECT_MOB
+^^^^^^^^^^^^^^^^^^^^^
+
+*(real)* Connect time measured using the Navigation Timinig API for mobile
+networks.
+
+Defined as: connectEnd - connectStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_NAV_CONNECT_MOB);
+
+HTTP_NAV_DNSLOOKUP_MOB
+^^^^^^^^^^^^^^^^^^^^^^^
+
+*(real)* DNS lookup time measured using the Navigation Timinig API for
+mobile networks.
+
+Defined as: domainLookupEnd - domainLookupStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_NAV_DNSLOOKUP_MOB);
+
+SSL_NAV_LOADEVENT_MOB
+^^^^^^^^^^^^^^^^^^^^^^
+
+*(real)* Load event time measured using the Navigation Timinig API for
+requests over HTTPS on mobile networks.
+
+Defined as: loadEventEnd - loadEventStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_NAV_LOADEVENT_MOB);
+
+SSL_NAV_DOM_MOB
+^^^^^^^^^^^^^^^^
+
+*(real)* DOM load time measured using the Navigation Timinig API for requests
+over HTTPS on mobile networks.
+
+Defined as: domComplete - domLoading
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_NAV_DOM_MOB);
+
+SSL_NAV_CONNECT
+^^^^^^^^^^^^^^^^
+
+*(real)* Connect time measured using the Navigation Timinig API for requests
+over HTTPS.
+
+Defined as: connectEnd - connectStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_NAV_CONNECT);
+
+SSL_NAV_DNSLOOKUP
+^^^^^^^^^^^^^^^^^^
+
+*(real)* DNS lookup time measured using the Navigation Timinig API for
+requests over HTTPS.
+
+Defined as: domainLookupEnd - domainLookupStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_NAV_DNSLOOKUP);
+
+SSL_COLD
+^^^^^^^^^
+
+*(real)* Time to connect and warm any CDN caches for requests over HTTPS.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_COLD);
+
 SSL_RTT
 ^^^^^^^^
 
-(real) Response time for secure requests
+*(real)* Response time for requests over HTTPS.
 
 Example::
 
      $value = $request->radar(RadarProbeTypes::SSL_RTT);
 
+SSL_AVAIL
+^^^^^^^^^^
+
+*(real)* Percentage of successful visits for requests over HTTPS; returns a
+number from 0-100.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_AVAIL);
+
 SSL_CUSTOM
 ^^^^^^^^^^^
 
-(real) Time to load a custom probe over a secure connection.
+*(real)* Time to load a custom probe for requests over HTTPS.
 
 Example::
 
@@ -407,12 +918,112 @@ Example::
 SSL_KBPS
 ^^^^^^^^^
 
-(real) Measures throughput time for large objects served over a secure connection,
-generally 100KB
+*(real)* Measures throughput time for large objects, generally 100KB, for
+requests over HTTPS.
 
 Example::
 
      $value = $request->radar(RadarProbeTypes::SSL_KBPS);
+
+HTTP_KBPS
+^^^^^^^^^^
+
+*(real)* Measures throughput time for large objects, generally 100KB
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_KBPS);
+
+SSL_CUSTOM_MOB
+^^^^^^^^^^^^^^^
+
+*(real)* Time to load a custom probe for requests over HTTPS on mobile
+networks.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_CUSTOM_MOB);
+
+SSL_KBPS_MOB
+^^^^^^^^^^^^^
+
+*(real)* Measures throughput time for large objects, generally 100KB, for
+requests over HTTPS on mobile networks.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_KBPS_MOB);
+
+STREAM_BUFFER_MOB
+^^^^^^^^^^^^^^^^^^
+
+*(real)* Buffer events per minute for HTTP streaming on mobile networks.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::STREAM_BUFFER_MOB);
+
+STREAM_COLD_MOB
+^^^^^^^^^^^^^^^^
+
+*(real)* Time to connect and warm any CDN caches for HTTP streaming on
+mobile networks.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::STREAM_COLD_MOB);
+
+STREAM_AVAIL_MOB
+^^^^^^^^^^^^^^^^^
+
+*(real)* Percentage of successful visits for HTTP streaming on mobile
+networks; returns a number from 0-100.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::STREAM_AVAIL_MOB);
+
+STREAM_KBPS
+^^^^^^^^^^^^
+
+*(real)* HTTP streaming throughput.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::STREAM_KBPS);
+
+HTTP_NAV_DOM_MOB
+^^^^^^^^^^^^^^^^^
+
+*(real)* DOM load time measured using the Navigation Timinig API on mobile
+networks.
+
+Defined as: domComplete - domLoading
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::HTTP_NAV_DOM_MOB);
+
+SSL_NAV_SEND_MOB
+^^^^^^^^^^^^^^^^^
+
+*(real)* Send time measured using the Navigation Timinig API for requests
+over HTTPS on mobile networks.
+
+Defined as: responseStart - requestStart
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::SSL_NAV_SEND_MOB);
+
+STREAM_COLD
+^^^^^^^^^^^^
+
+*(real)* Time to connect and warm any CDN caches for HTTP streaming.
+
+Example::
+
+     $value = $request->radar(RadarProbeTypes::STREAM_COLD);
 
 Request
 =======
@@ -482,7 +1093,7 @@ Constants
 HOSTNAME
 ^^^^^^^^^
 
-(string) This is the "hostname" of the Openmix app that processed the
+*(string)* This is the "hostname" of the Openmix app that processed the
 request.  This bears some explanation because it's a bit of a misnomer
 that has persisted for historical reasons.  It is not necessarily
 the hostname of the request, as you might think.  Rather it's the **optional**
@@ -521,7 +1132,7 @@ From within the app::
 IP
 ^^^
 
-(string) The IP address of the user's nameserver
+*(string)* The IP address of the user's nameserver
 
 Example::
 
@@ -530,7 +1141,7 @@ Example::
 WORKERID
 ^^^^^^^^^
 
-(string) The id of the worker processing the request
+*(string)* The id of the worker processing the request
 
 Some worker ID examples:
 
