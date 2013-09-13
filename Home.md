@@ -1,5 +1,3 @@
-[<img src="./wiki/images/cedexis_logo.png">](http://www.cedexis.com)
-
 # Home
 
 [Cedexis Openmix](http://www.cedexis.com/products/openmix.html) applications
