@@ -131,6 +131,25 @@ Contains constants used to query Fusion reporting data.
 Constants
 ---------
 
+CUSTOM
+^^^^^^
+
+*(string)* Contains the contents of a file that the provider loads
+periodically.  This may be used for dynamic configuration of an
+Openmix application.
+
+Example::
+
+     $data = $request->pulse(FusionProperties::CUSTOM);
+
+     // $data now points to an object like:
+     // array(
+     //     <provider 1 alias>: <string>,
+     //     <provider 2 alias>: <string>,
+     //     <provider 3 alias>: <string>
+     // );
+
+
 GB
 ^^
 
@@ -228,6 +247,36 @@ service($request, $response, $utilities)
 
 This function is called to handle each request.
 
+MonitorsProperties
+==================
+
+Contains constants used to make requests for Newrelic properties
+
+Example::
+
+     public function service($request, $response, $utilities)
+     {
+         $cpu = $request->monitors(MonitorsProperties::CATCHPOINT);
+     }
+
+Constants
+---------
+
+CATCHPOINT
+^^^^^^^^^^
+
+(integer) Catchpoint node number for request, if applicable (or 0)
+
+KEYNOTE
+^^^^^^^
+
+(integer) Catchpoint node number for request, if applicable (or 0)
+
+GOMEZ
+^^^^^
+
+(integer) Catchpoint node number for request, if applicable (or 0)
+
 NewrelicProperties
 ==================
 
@@ -310,6 +359,41 @@ SONAR
 ^^^^^
 
 
+
+RackSpaceProperties
+===================
+
+Contains constants used to make requests for Newrelic properties
+
+Example::
+
+     public function service($request, $response, $utilities)
+     {
+         $cpu = $request->fusion(RackSpaceProperties::CPU);
+     }
+
+Constants
+---------
+
+CPU
+^^^
+
+*(real)* CPU value returned from Rackspace
+
+MEMORY
+^^^^^^
+
+*(real)* Memory value returned from Rackspace
+
+RXBYTES
+^^^^^^^
+
+*(real)* Response time returned from Rackspace
+
+TXBYTES
+^^^^^^^
+
+*(real)* Throughput value returned from Rackspace
 
 RadarProbeTypes
 ===============
