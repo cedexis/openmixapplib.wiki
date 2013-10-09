@@ -247,36 +247,6 @@ service($request, $response, $utilities)
 
 This function is called to handle each request.
 
-MonitorsProperties
-==================
-
-Contains constants used to make requests for Newrelic properties
-
-Example::
-
-     public function service($request, $response, $utilities)
-     {
-         $cpu = $request->monitors(MonitorsProperties::CATCHPOINT);
-     }
-
-Constants
----------
-
-CATCHPOINT
-^^^^^^^^^^
-
-(integer) Catchpoint node number for request, if applicable (or 0)
-
-KEYNOTE
-^^^^^^^
-
-(integer) Catchpoint node number for request, if applicable (or 0)
-
-GOMEZ
-^^^^^
-
-(integer) Catchpoint node number for request, if applicable (or 0)
-
 NewrelicProperties
 ==================
 
