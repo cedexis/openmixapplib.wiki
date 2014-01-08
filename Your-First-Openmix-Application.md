@@ -677,4 +677,4 @@ $utilities->selectRandom();
 ## Going further
 
 If you'd like to get deeper into writing Openmix applications, check out
-[Writing Openmix Applications|writingapplications].
+[[Writing Openmix Applications|writingapplications]].
