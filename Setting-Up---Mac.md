@@ -1,3 +1,7 @@
+**Important** These instructions are now superceded by [Installing PHPUnit](https://github.com/cedexis/openmixapplib/wiki/Installing-PHPUnit).
+
+***
+
 # Setting Up - Mac OS X
 
 These instructions are known to work on Snow Leopard and Lion.  There
