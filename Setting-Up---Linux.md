@@ -1,5 +1,9 @@
 # Setting Up - Linux
 
+**Important** These instructions are now superceded by [Installing PHPUnit](https://github.com/cedexis/openmixapplib/wiki/Installing-PHPUnit).
+
+***
+
 These instructions are known to work in many cases, but other methods
 that work as well.  Try Googling 'install phpunit <your Linux disto>' if
 you encounter problems.
