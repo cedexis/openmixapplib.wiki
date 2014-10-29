@@ -406,6 +406,39 @@ The Fusion feed can be of any JSON format as dictated by the Fusion recipe. Howe
 }  
 ```
 
+## Sonar
+
+Sonar is an availability check which can be enabled in the provider configuration. Once enabled, Sonar data is retrieved for the Openmix application with the request.getData() function called with 'sonar' as the parameter. The data is retrieved as a JSON object which can be parsed by the application.
+
+### Retrieving Data
+
+```javascript
+function onRequest(request, response) {
+    ...
+    var sonar = request.getData('sonar');
+
+    // sonar = {
+    //     "provider_1": "1.00000",
+    //     "provider_2": "0.92111",
+    //     "provider_3": "0.00000"
+    // }  
+}
+```
+
+### Data Format
+
+The data object includes a value for each provider configured to have Sonar checks. The value for each provider is a string between 0 and 1 that can be converted to a Decimal for use in application code. A value of "1" means the provider is fully available and "0" means that the provider is not reachable. If an application uses a provider that is not configured to use Sonar, it will not be included in the object returned by the getData() call.  
+
+```javascript
+{
+    "provider_1": "1.00000", // fully available
+    "provider_2": "0.92111", // not so available
+    "provider_3": "0.00000"  // not available at all
+}
+```
+
+***
+
 # Openmix API for PHP
 
 
