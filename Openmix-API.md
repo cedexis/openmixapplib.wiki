@@ -1,13 +1,439 @@
+# Openmix API for JavaScript
+
+
+## Application 
+
+The Openmix application has the following format:
+
+```javascript
+var request_handler;
+ 
+request_handler = (function() {
+    'use strict';
+    return function(request, response) {
+        // Response processing, such as response.respond and response.setTTL
+        return;
+    };
+}());
+ 
+function init(config) {
+    'use strict';
+    // Application config, such as config.requireProvider
+    return;
+}
+ 
+function onRequest(request, response) {
+    'use strict';
+    request_handler(request, response);
+}
+```
+
+### Functions
+
+**init(config)**
+
+The init function is called once per application instance. It's main purpose is to declare what providers the app intends to use. All providers used for Openmix decision responses or as Fusion inputs should be declared.
+
+* **config** - *(Configuration)* - Used to define the available providers and application information.
+
+```javascript
+function init(config) {
+    // provider_1, provider_2 and provider_3 are provider aliases
+    config.requireProvider('provider_1');
+    config.requireProvider('provider_2');
+    config.requireProvider('provider_3');
+}
+```
+
+**onRequest(request, response)**
+
+This onRequest function is called for each DNS request to generates the DNS response. 
+
+* **request** - *(Request)* - Contains infomation about the current request.
+* **response** - *(Response)* - Used for specfying the DNS decision response and diagnostic data.
+
+```javascript
+function onRequest(request, response) {
+    // Specify the provider alias and CNAME (or IP address)
+    response.respond('edgecast', 'www.example.edgecastcdn.net');
+ 
+    response.setTTL(600);
+}
+```
+
+## Configuration
+
+The Configuration object is used to define the input requirements of the application and to define the response profiles.  This information is used by the worker during initialization.  The worker will place an application in fallback mode if it cannot provide the input required by the application, and it will map unknown responses to a special reporting customer.
+
+### Functions
+
+**requireProvider(alias)**
+
+* **alias** - *(string)* - Provider alias name.
+
+Makes the probe data for the specified provider avilable to the Openmix application and makes the provider decisions available for reporting. The alias name is specifed as part of the provider defintion.   
+
+Providers can be used without being declared in an Openmix application however the decisions for the provider will not be aggregated in the reporting. 
+
+    config.requireProvider('provider_alias');
+
+
+## Request
+
+The Request object provides information about the current DNS request. 
+
+### Properties
+
+| Name | Type | Description |
+|:-----|:-----|-------------|
+| uri     | String | *HTTP ONLY* - The HTTP request URI |
+| country | String | *HTTP ONLY* - The ISO code assigned to the country from which the request originated |
+| asn     | Integer | The Autonomous System Number for the network from which the request originated |
+| market | String | A two-letter code identifying the geographic market where the request's nameserver is located. |
+| ip_address | String | The IP address of the DNS resolver from which the request originated. If the request is HTTP, it is the IP address of the client |
+| hostname_prefix | String | Any dotted portion of the domain name preceding the app id. <br><br>For example, if the DNS request is made for prefix.2-01-29a4-002d.cdx.cedexis.net, then request.hostname_prefix will be set to "prefix" | 
+
+**Country**
+
+Country strings are formatted as ISO 3166-1 alpha-2 country codes. Some example values:
+
+| Code | Country Name |
+|------|--------------|
+| BR | Brazil |
+| CN | China |
+| FR | France |
+| MX | Mexico |
+| US | United States |
+| ... | ... |
+
+See [ISO codes on Wikipedia](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) for the full list.
+
+**Market**
+
+Market codes are two upper case characters. The following market values are available:
+
+| Code | Market        |
+|:-----|:--------------|
+| NA   | North America |
+| OC   | Oceania       |
+| EU   | Europe        |
+| AS   | Asia          |
+| AF   | Africa        |
+| SA   | South America |
+
+### Functions
+
+**getHeader(header_name)**
+
+* **header_name** - *(string)* - Name of HTTP header value to retrieve.
+
+*HTTP ONLY* - Returns a string containing the specified header value from the HTTP request. If the header value does not exist null is returned.
+ 
+**getQueryString(query_name)**
+
+* **query_name** - *(string)* - Name of HTTP query string value to retrieve.
+
+*HTTP ONLY* - Returns a string containing the specfied querystring value from the HTTP URI. If the query name does not exist null is returned.
+
+**getProbe(probe_name)**
+
+* **probe_name** - *(string)* - Name of probe values to retreive from providers.
+
+Returns an object that includes the specified probe values of each provider. A provider that does not have the specified probe is not present in the object. 
+
+```javascript
+function onRequest(request, response) {
+    ...
+    var avail = request.getProbe('avail');
+
+    // avail = {
+    //    'provider_1': { 'avail': 98.9 }, 
+    //    'provider_3': { 'avail': 96.1 }
+    // }  
+}
+```
+
+**getData(feed_name)**
+
+* **feed_name** - *(string)* - Name of provier feed to retreive.
+
+Returns an object that includes the data for the specfied provider. The object names and values are strings and values should to be converted to a number. 
+
+```javascript
+function onRequest(request, response) {
+    ...
+    var sonar = request.getData('sonar');
+
+    // sonar = {
+    //    'maxcdn': '1.000000', 
+    //    'cloudfront': '0.999999'
+    // }  
+} 
+``` 
+
+
+## Response
+
+The Response object is used to specify the DNS decision.
+
+
+### Functions
+
+**addCName(cname)**
+
+*DNS ONLY* - Adds the specified CNAME to the DNS response 
+
+```javascript
+function onRequest(request, response) {
+    // Set the provider for logging purposes
+    response.setProvider('provider_1');
+ 
+    // Set the CNAME
+    response.addCName('bar.foo.com');
+
+    ...
+}
+```
+
+**addARecord(ip_address)**
+
+*DNS ONLY* - Adds the specified A record to the DNS response
+
+```javascript
+function onRequest(request, response) {
+    // To respond with multiple A records, call response.addARecord.
+    // You may call it any number of times, but a good response should
+    // only include up to 8 alternatives.
+    response.addARecord('1.1.1.1');
+    response.addARecord('2.2.2.2');
+    response.addARecord('3.3.3.3');
+    response.addARecord('4.4.4.4');
+
+    ...
+}
+```
+
+**redirect(url)**
+
+*HTTP ONLY* - Sets the redirect URL for the response.
+
+**respond(http_response_code, body)**
+
+If the request is HTTP, sets the HTTP code and the body for the response.
+
+**respond(provider_name, ip_or_host)**
+
+If the request is DNS, sets the A/CNAME record for the response as well as the associated provider name used for logging purposes. IP Addresses should be in the form of 'a.b.c.d' where a, b, c, d are between 0 and 255 inclusive.
+
+
+```javascript
+function onRequest(request, response) {
+    // Specify the provider alias and CNAME
+    response.respond('edgecast', 'www.example.edgecastcdn.net');
+
+    // or
+
+    // Specify an A record by using an IP address
+    response.respond('origin', '1.2.3.4');
+ 
+    ...
+}
+```
+
+**setHeader(header_name, header_value)**
+
+*HTTP ONLY* - Adds an HTTP header value to the response.
+
+**setCookie(cookie_name, cooke_value, cookie_expiry)**
+
+*HTTP ONLY* - Adds a cookie with name, value, and expiry to the header.
+
+**setProvider(provider_name)**
+
+Sets the provider for the decision so that it is logged and available for analysis.
+
+```javascript
+function onRequest(request, response) {
+    // Set the provider for logging purposes
+    response.setProvider('provider_1');
+
+    ...
+}
+```
+
+**setReasonCode(reason)**
+
+Sets the reason code for the decision so that it is logged and available for analysis.
+
+```javascript
+function onRequest(request, response) {
+    ...
+
+    // Set the reason code for logging purposes
+    response.setReasonCode('A');
+
+    ...
+}
+```
+
+**setTTL(dns_expiry)**
+
+*DNS ONLY* - Sets the expiry in seconds of the DNS response and overrides the default application TTL. 
+
+```javascript
+function onRequest(request, response) {
+    ...
+ 
+    response.setTTL(600);
+}
+```
+
+
+## Radar 
+
+Radar data is retrieved for the Openmix application with the request.getProbe() function.
+
+### Retrieving Data
+
+```javascript
+function onRequest(request, response) {
+    ...
+    var avail = request.getProbe('avail');
+
+    // avail = {
+    //    'provider_1': { 'avail': 98.9 }, 
+    //    'provider_3': { 'avail': 96.1 }
+    // }  
+}
+```
+
+The following probe values are available:
+
+**HTTP:**
+
+| Data | Name | Format | Description |
+|------|------|--------|-------------|
+| HTTP Availability | avail | Integer |  Percentage of successful visits; returns a number from 0-100. |
+| HTTP Response Time | http_rtt | Integer |  Response time |
+| HTTP Throughput | http_kbps | Integer |  Throughput time for large objects, generally 100KB |
+| HTTP Throughput | http_rtt_kbps | Integer |  Throughput time for large objects, generally 100KB |
+
+**HTTP Mobile:**
+
+| Data | Name | Format | Description |
+|------|------|--------|-------------|
+| HTTP Availability (Mobile) | http_avail_mob | Integer |  Percentage of successful visits on mobile networks; returns a number from 0-100. |
+| HTTP Response Time (Mobile) | http_rtt_mob | Integer |  Response time for mobile networks. |
+| HTTP Throughput (Mobile) | http_kbps_mob | Integer |  Measures throughput time for large objects, generally 100KB, on mobile networks. |
+
+**HTTPS:**
+
+| Data | Name | Format | Description |
+|------|------|--------|-------------|
+| SSL Availability | ssl_avail | Integer |  Percentage of successful visits for requests over HTTPS; returns a number from 0-100. |
+| SSL Response Time | ssl_rtt | Integer |  Response time for requests over HTTPS. |
+| SSL Throughput | ssl_kbps | Integer |  Measures throughput time for large objects, generally 100KB, for requests over HTTPS. |
+
+
+**HTTPS Mobile:**
+
+| Data | Name | Format | Description |
+|------|------|--------|-------------|
+| SSL Availability (Mobile) | ssl_avail_mob | Integer |  Percentage of successful visits for requests over HTTPS on mobile networks; returns a number from 0-100. |
+| SSL Response Time (Mobile) | ssl_rtt_mob | Integer |  Response time for requests over HTTPS on mobile networks. |
+| SSL Throughput (Mobile) | ssl_kbps_mob | Integer |  Measures throughput time for large objects, generally 100KB, for requests over HTTPS on mobile networks. |
+
+**HTTP Streaming:**
+
+| Data | Name | Format | Description |
+|------|------|--------|-------------|
+| Stream Availabilty | stream_avail | Integer |  Percentage of successful visits for HTTP streaming requests; returns a number from 0-100. |
+| Stream Buffering | stream_buffer | Integer |  Buffer events per minute for HTTP streaming. |
+| Stream Playback Throughput | stream_playback_kbps | Integer |  Playback bitrate for HTTP streaming. |
+| Stream Throughput | stream_kbps | Integer |  HTTP streaming throughput. |
+| Stream Warm Time | stream_cold | Integer |  Time to connect and warm any CDN caches for HTTP streaming. |
+| Stream Availability (Mobile) | stream_avail_mob | Integer |   Percentage of successful visits for HTTP streaming on mobile networks; returns a number from 0-100. |
+| Stream Buffering (Mobile) | stream_buffer_mob | Integer |  Buffer events per minute for HTTP streaming on mobile networks. |
+| Stream Playback Throughput (Mobile) | stream_playback_kbps_mob | Integer |  Playback bitrate for HTTP streaming on mobile networks. |
+| Stream Throughput (Mobile) | stream_kbps_mob | Integer |  HTTP streaming throughput on mobile networks. |
+| Stream Warm Time (Mobile) | stream_cold_mob | Integer |  Time to connect and warm any CDN caches for HTTP streaming on mobile networks. |
+
+**RTMP:**
+
+| Data | Name | Format | Description |
+|------|------|--------|-------------|
+| RTMP Availability | rtmp_avail | Integer |  Percentage of successful visits for RTMP; returns a number from 0-100. |
+| RTMP Buffering | rtmp_buffer | Integer |  Buffer events per minute for RTMP. |
+| RTMP Connect Time | rtmp_connect | Integer |  RTMP connect time. |
+| RTMP Playback Throughput | rtmp_playback_kbps | Integer |  Playback bitrate for RTMP. |
+| RTMP Throughput | rtmp_kbps | Integer |  Throughput for RTMP. |
+
+
+### Data Format
+
+The object returned from request.getProbe contains the probe value for each provider. If a provider does not have the specified value, an empty object will be returned for the provider.
+
+```javascript
+{
+    'provider_1': {
+        'http_rtt': 200
+    },
+    'provider_2': {
+        'http_rtt': 199 
+    },
+    'provider_3': {
+        'http_rtt': 198
+    },
+    'provider_4': {} // the value is not available for this provider
+}
+```
+
+
+## Fusion
+
+Fusion data is retrieved for the Openmix application with the request.getData() function. The data is retrieved as a JSON object which can be parsed by the application.
+
+### Retrieving Data
+
+```javascript
+function onRequest(request, response) {
+    ...
+    var fusion = request.getData('fusion');
+
+    // fusion = {
+    //     'health_score": {
+    //         'unit': "0-5",
+    //         'value': 5
+    //     }, 
+    //     ...
+    // }  
+}
+```
+
+### Data Format
+
+The Fusion feed can be of any json format as dictated by the Fusion recipe. However, there is a common format that Fusion feeds can use in order to be compatible across multiple feeds. 
+
+```javascript
+{
+    'health_score": {
+        'unit': "0-5",
+        'value': 5
+    }, 
+    ...
+}  
+```
+
 # Openmix API for PHP
 
 
-# Configuration
+## Configuration
 
 An object implementing the Configuration interface is passed to the OpenmixApplication object's init method.
 
 The object is used to define the input requirements of the application and to define the response profiles.  This information is used by the worker during initialization.  The worker will place an application in fallback mode if it cannot provide the input required by the application, and it will map unknown responses to a special reporting customer.
 
-## Methods
+### Methods
 
 **declareInput($what, $who)**
 
@@ -44,10 +470,10 @@ Example:
 Name a signal that you want to return via response->emitSignal
 
 
-# EDNSProperties
+## EDNSProperties
 
 
-## Constants
+### Constants
 
 **MARKET**
 
@@ -94,11 +520,11 @@ Disables EDNS support for an application. This can be used in the
 `init` method to disable the use of EDNS for the application.
 
 
-# FusionProperties
+## FusionProperties
 
 Contains constants used to query Fusion reporting data.
 
-## Constants
+### Constants
 
 **CUSTOM**
 
@@ -135,10 +561,10 @@ Example:
     $value = $request->fusion(FusionProperties::MBPS);
 
 
-# GeoProperties
+## GeoProperties
 
 
-## Constants
+### Constants
 
 **MARKET**
 
@@ -179,11 +605,11 @@ Example:
     $value = $request->geo(GeoProperties::ASN);
 
 
-# Lifecycle
+## Lifecycle
 
 The Lifecycle interface must be implemented by the OpenmixApplication class.
 
-## Methods
+### Methods
 
 **init($config)**
 
@@ -199,7 +625,7 @@ data structures and variables for the application.
 This function is called to handle each request.
 
 
-# NewrelicProperties
+## NewrelicProperties
 
 Contains constants used to make requests for Newrelic properties
 
@@ -210,7 +636,7 @@ Example:
         $cpu = $request->newrelic(NewrelicProperties::CPU);
     }
 
-## Constants
+### Constants
 
 
 **APDEX**
@@ -247,11 +673,11 @@ Example:
 *(real)* DB value returned from Newrelic
 
 
-# PulseProperties
+## PulseProperties
 
 These properties allow access to the data provided by the Pulse and Sonar.
 
-## Constants
+### Constants
 
 **LOAD**
 
@@ -274,7 +700,7 @@ Example:
     $data = $request->pulse(PulseProperties::SONAR);
 
 
-# RackSpaceProperties
+## RackSpaceProperties
 
 Contains constants used to make requests for Newrelic properties
 
@@ -285,7 +711,7 @@ Example:
         $cpu = $request->fusion(RackSpaceProperties::CPU);
     }
 
-## Constants
+### Constants
 
 **CPU**
 
@@ -304,10 +730,10 @@ Example:
 *(real)* Throughput value returned from Rackspace
 
 
-# RadarProbeTypes
+## RadarProbeTypes
 
 
-## Constants
+### Constants
 
 **SSL_NAV_REDIRECT**
 
@@ -948,12 +1374,12 @@ Example:
     $value = $request->radar(RadarProbeTypes::STREAM_COLD);
 
 
-# Request
+## Request
 
 An object implementing the Request interface is passed to the
 OpenmixApplication object's service method.
 
-## Methods
+### Methods
 
 **request($requestProperty)**
 
@@ -995,10 +1421,10 @@ Examples:
 **newrelic($newrelicProperty)**
 
 
-# RequestProperties
+## RequestProperties
 
 
-## Constants
+### Constants
 
 **HOSTNAME**
 
@@ -1086,12 +1512,12 @@ From within the app:
 
       
 
-# Response
+## Response
 
 An object implementing the Response interface is passed to the
 OpenmixApplication object's service method.
 
-## Methods
+### Methods
 
 **selectProvider($provider)**
 
@@ -1151,12 +1577,12 @@ Example:
 if location==null, the current request location is used
 
 
-# Utilities
+## Utilities
 
 An object implementing the Utilities interface is passed to the
 OpenmixApplication object's service method.
 
-## Methods
+### Methods
 
 **selectRandom()**
 
