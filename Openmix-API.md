@@ -32,9 +32,9 @@ function onRequest(request, response) {
 
 **init(config)**
 
-The init function is called once per application instance. It's main purpose is to declare what providers the app intends to use. All providers used for Openmix decision responses or as Fusion inputs should be declared.
+The init function is called once per application instance. It's main purpose is to declare what providers the app intends to use. All providers used for Openmix decision responses or as Fusion inputs should be declared in this function.
 
-* **config** - *(Configuration)* - Used to define the available providers and application information.
+* **config** - *(Configuration)* - Used to define the available providers and application configuration.
 
 ```javascript
 function init(config) {
@@ -47,7 +47,7 @@ function init(config) {
 
 **onRequest(request, response)**
 
-This onRequest function is called for each DNS request to generates the DNS response. 
+This onRequest function is called for each DNS request to generates the response. 
 
 * **request** - *(Request)* - Contains information about the current request.
 * **response** - *(Response)* - Used for specifying the DNS decision response and diagnostic data.
@@ -63,7 +63,7 @@ function onRequest(request, response) {
 
 ## Configuration
 
-The Configuration object is used to define the input requirements of the application and to define the response profiles.  This information is used by the worker during initialization.  The worker will place an application in fallback mode if it cannot provide the input required by the application, and it will map unknown responses to a special reporting customer.
+The Configuration object is used to define the input requirements of the application and the response profiles. This information is used by the worker during initialization. The worker will place an application in fallback mode if it cannot provide the input required by the application.
 
 ### Functions
 
@@ -71,9 +71,9 @@ The Configuration object is used to define the input requirements of the applica
 
 * **alias** - *(string)* - Provider alias name.
 
-Makes the probe data for the specified provider available to the Openmix application and makes the provider decisions available for reporting. The alias name is specified as part of the provider definition.   
+Makes the probe data for the specified provider available to the Openmix application and configures the provider decisions available for reporting. The alias name that is used is specified as part of the provider definition.   
 
-Providers can be used without being declared in an Openmix application however the decisions for the provider will not be aggregated in the reporting. 
+Providers can be used without being declared in an Openmix application. However the decisions for the provider will not be aggregated in the reporting. 
 
     config.requireProvider('provider_alias');
 
