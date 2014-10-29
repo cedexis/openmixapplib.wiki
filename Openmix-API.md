@@ -86,11 +86,9 @@ The Request object provides information about the current DNS request.
 
 | Name | Type | Description |
 |:-----|:-----|-------------|
-| uri     | String | *HTTP ONLY* - The HTTP request URI |
-| country | String | *HTTP ONLY* - The ISO code assigned to the country from which the request originated |
 | asn     | Integer | The Autonomous System Number for the network from which the request originated |
-| market | String | A two-letter code identifying the geographic market where the request's nameserver is located. |
-| ip_address | String | The IP address of the DNS resolver from which the request originated. If the request is HTTP, it is the IP address of the client |
+| market | String | A two-letter code identifying the geographic market where the request's nameserver is located.|
+| ip_address | String | The IP address of the DNS resolver from which the request originated.|
 | hostname_prefix | String | Any dotted portion of the domain name preceding the app id. <br><br>For example, if the DNS request is made for prefix.2-01-29a4-002d.cdx.cedexis.net, then request.hostname_prefix will be set to "prefix" | 
 
 **Country**
@@ -122,18 +120,6 @@ Market codes are two upper case characters. The following market values are avai
 | SA   | South America |
 
 ### Functions
-
-**getHeader(header_name)**
-
-* **header_name** - *(string)* - Name of HTTP header value to retrieve.
-
-*HTTP ONLY* - Returns a string containing the specified header value from the HTTP request. If the header value does not exist null is returned.
- 
-**getQueryString(query_name)**
-
-* **query_name** - *(string)* - Name of HTTP query string value to retrieve.
-
-*HTTP ONLY* - Returns a string containing the specified querystring value from the HTTP URI. If the query name does not exist null is returned.
 
 **getProbe(probe_name)**
 
@@ -188,7 +174,7 @@ The Response object is used to specify the DNS decision.
 
 **addCName(cname)**
 
-*DNS ONLY* - Adds the specified CNAME to the DNS response 
+Adds the specified CNAME to the DNS response 
 
 ```javascript
 function onRequest(request, response) {
@@ -204,7 +190,7 @@ function onRequest(request, response) {
 
 **addARecord(ip_address)**
 
-*DNS ONLY* - Adds the specified A record to the DNS response
+Adds the specified A record to the DNS response
 
 ```javascript
 function onRequest(request, response) {
@@ -220,17 +206,9 @@ function onRequest(request, response) {
 }
 ```
 
-**redirect(url)**
-
-*HTTP ONLY* - Sets the redirect URL for the response.
-
-**respond(http_response_code, body)**
-
-If the request is HTTP, sets the HTTP code and the body for the response.
-
 **respond(provider_name, ip_or_host)**
 
-If the request is DNS, sets the A/CNAME record for the response as well as the associated provider name used for logging purposes. IP Addresses should be in the form of 'a.b.c.d' where a, b, c, d are between 0 and 255 inclusive.
+Sets the A/CNAME record for the response as well as the associated provider name used for logging purposes. IP Addresses should be in the form of 'a.b.c.d' where a, b, c, d are between 0 and 255 inclusive.
 
 
 ```javascript
@@ -246,14 +224,6 @@ function onRequest(request, response) {
     ...
 }
 ```
-
-**setHeader(header_name, header_value)**
-
-*HTTP ONLY* - Adds an HTTP header value to the response.
-
-**setCookie(cookie_name, cooke_value, cookie_expiry)**
-
-*HTTP ONLY* - Adds a cookie with name, value, and expiry to the header.
 
 **setProvider(provider_name)**
 
@@ -285,7 +255,7 @@ function onRequest(request, response) {
 
 **setTTL(dns_expiry)**
 
-*DNS ONLY* - Sets the expiry in seconds of the DNS response and overrides the default application TTL. 
+Sets the expiry in seconds of the DNS response and overrides the default application TTL. 
 
 ```javascript
 function onRequest(request, response) {
@@ -324,31 +294,6 @@ The following probe values are available:
 | HTTP Response Time | http_rtt | Integer |  Response time |
 | HTTP Throughput | http_kbps | Integer |  Throughput time for large objects, generally 100KB |
 | HTTP Throughput | http_rtt_kbps | Integer |  Throughput time for large objects, generally 100KB |
-
-**HTTP Streaming:**
-
-| Data | Name | Format | Description |
-|------|------|--------|-------------|
-| Stream Availabilty | stream_avail | Integer |  Percentage of successful visits for HTTP streaming requests; returns a number from 0-100. |
-| Stream Buffering | stream_buffer | Integer |  Buffer events per minute for HTTP streaming. |
-| Stream Playback Throughput | stream_playback_kbps | Integer |  Playback bitrate for HTTP streaming. |
-| Stream Throughput | stream_kbps | Integer |  HTTP streaming throughput. |
-| Stream Warm Time | stream_cold | Integer |  Time to connect and warm any CDN caches for HTTP streaming. |
-| Stream Availability (Mobile) | stream_avail_mob | Integer |   Percentage of successful visits for HTTP streaming on mobile networks; returns a number from 0-100. |
-| Stream Buffering (Mobile) | stream_buffer_mob | Integer |  Buffer events per minute for HTTP streaming on mobile networks. |
-| Stream Playback Throughput (Mobile) | stream_playback_kbps_mob | Integer |  Playback bitrate for HTTP streaming on mobile networks. |
-| Stream Throughput (Mobile) | stream_kbps_mob | Integer |  HTTP streaming throughput on mobile networks. |
-| Stream Warm Time (Mobile) | stream_cold_mob | Integer |  Time to connect and warm any CDN caches for HTTP streaming on mobile networks. |
-
-**RTMP:**
-
-| Data | Name | Format | Description |
-|------|------|--------|-------------|
-| RTMP Availability | rtmp_avail | Integer |  Percentage of successful visits for RTMP; returns a number from 0-100. |
-| RTMP Buffering | rtmp_buffer | Integer |  Buffer events per minute for RTMP. |
-| RTMP Connect Time | rtmp_connect | Integer |  RTMP connect time. |
-| RTMP Playback Throughput | rtmp_playback_kbps | Integer |  Playback bitrate for RTMP. |
-| RTMP Throughput | rtmp_kbps | Integer |  Throughput for RTMP. |
 
 
 ### Data Format
@@ -517,22 +462,6 @@ request's client is located.  **Always upper case.**
 
 *(integer)* ASN (Autonomous System Number) assigned to the network of the
 request's origin.
-
-**ENABLE**
-
-DEPRECATED
-
-This setting was previously used for enabling EDNS support. However,
-EDNS support is now enabled by default so this setting is replaced
-with `DISABLE`.
-
-Returns true in the `service` function if EDNS is enabled and we
-have an EDNS_IP set.
-
-**DISABLE**
-
-Disables EDNS support for an application. This can be used in the
-`init` method to disable the use of EDNS for the application.
 
 
 ## FusionProperties
@@ -761,14 +690,6 @@ Example:
 
     $value = $request->radar(RadarProbeTypes::SSL_NAV_REDIRECT);
 
-**RTMP_PLAYBACK_KBPS**
-
-*(real)* Playback bitrate for RTMP.
-
-Example:
-
-    $value = $request->radar(RadarProbeTypes::RTMP_PLAYBACK_KBPS);
-
 **HTTP_NAV_PAGELOAD**
 
 *(real)* Total page load time measured using the Navigation Timinig API.
@@ -818,15 +739,6 @@ Defined as: responseStart - requestStart
 Example:
 
     $value = $request->radar(RadarProbeTypes::HTTP_NAV_SEND);
-
-**STREAM_AVAIL**
-
-*(real)* Percentage of successful visits for HTTP streaming requests; returns
-a number from 0-100.
-
-Example:
-
-    $value = $request->radar(RadarProbeTypes::STREAM_AVAIL);
 
 **HTTP_NAV_DOM**
 
@@ -903,14 +815,6 @@ Example:
 
     $value = $request->radar(RadarProbeTypes::SSL_NAV_DNSLOOKUP_MOB);
 
-**STREAM_PLAYBACK_KBPS**
-
-*(real)* Playback bitrate for HTTP streaming.
-
-Example:
-
-    $value = $request->radar(RadarProbeTypes::STREAM_PLAYBACK_KBPS);
-
 **SSL_NAV_PAGELOAD_MOB**
 
 *(real)* Total page load time measured using the Navigation Timinig API for
@@ -959,14 +863,6 @@ Example:
 
     $value = $request->radar(RadarProbeTypes::HTTP_AVAIL_MOB);
 
-**HTTP_COLD_MOB**
-
-*(real)* Time to connect and warm any CDN caches on mobile networks.
-
-Example:
-
-    $value = $request->radar(RadarProbeTypes::HTTP_COLD_MOB);
-
 **HTTP_RTT_MOB**
 
 *(real)* Response time for mobile networks.
@@ -984,15 +880,6 @@ Example:
 
     $value = $request->radar(RadarProbeTypes::HTTP_KBPS_MOB);
 
-**SSL_COLD_MOB**
-
-*(real)* Time to connect and warm any CDN caches for requests over HTTPS on
-mobile networks.
-
-Example:
-
-    $value = $request->radar(RadarProbeTypes::SSL_COLD_MOB);
-
 **SSL_RTT_MOB**
 
 *(real)* Response time for requests over HTTPS on mobile networks.
@@ -1001,13 +888,6 @@ Example:
 
     $value = $request->radar(RadarProbeTypes::SSL_RTT_MOB);
 
-**HTTP_COLD**
-
-*(real)* Time to connect and warm any CDN caches.
-
-Example:
-
-    $value = $request->radar(RadarProbeTypes::HTTP_COLD);
 
 **HTTP_RTT**
 
@@ -1036,46 +916,6 @@ Synonym for RadarProbeTypes::AVAIL.
 Example:
 
     $value = $request->radar(RadarProbeTypes::HTTP_CUSTOM);
-
-**RTMP_CONNECT**
-
-*(real)* RTMP connect time.
-
-Example:
-
-    $value = $request->radar(RadarProbeTypes::RTMP_CONNECT);
-
-**RTMP_KBPS**
-
-*(real)* Throughput for RTMP.
-
-Example:
-
-    $value = $request->radar(RadarProbeTypes::RTMP_KBPS);
-
-**RTMP_BUFFER**
-
-*(real)* Buffer events per minute for RTMP.
-
-Example:
-
-    $value = $request->radar(RadarProbeTypes::RTMP_BUFFER);
-
-**RTMP_AVAIL**
-
-*(real)* Percentage of successful visits for RTMP; returns a number from 0-100.
-
-Example:
-
-    $value = $request->radar(RadarProbeTypes::RTMP_AVAIL);
-
-**STREAM_BUFFER**
-
-*(real)* Buffer events per minute for HTTP streaming.
-
-Example:
-
-    $value = $request->radar(RadarProbeTypes::STREAM_BUFFER);
 
 **SSL_NAV_CONNECT_MOB**
 
@@ -1121,14 +961,6 @@ Example:
 
     $value = $request->radar(RadarProbeTypes::SSL_NAV_LOADEVENT);
 
-**STREAM_PLAYBACK_KBPS_MOB**
-
-*(real)* Playback bitrate for HTTP streaming on mobile networks.
-
-Example:
-
-    $value = $request->radar(RadarProbeTypes::STREAM_PLAYBACK_KBPS_MOB);
-
 **HTTP_NAV_RECEIVE**
 
 *(real)* Receive time measured using the Navigation Timing API.
@@ -1160,14 +992,6 @@ Defined as: loadEventEnd - loadEventStart
 Example:
 
     $value = $request->radar(RadarProbeTypes::HTTP_NAV_LOADEVENT_MOB);
-
-**STREAM_KBPS_MOB**
-
-*(real)* HTTP streaming throughput on mobile networks.
-
-Example:
-
-    $value = $request->radar(RadarProbeTypes::STREAM_KBPS_MOB);
 
 **HTTP_NAV_RECEIVE_MOB**
 
@@ -1256,14 +1080,6 @@ Example:
 
     $value = $request->radar(RadarProbeTypes::SSL_NAV_DNSLOOKUP);
 
-**SSL_COLD**
-
-*(real)* Time to connect and warm any CDN caches for requests over HTTPS.
-
-Example:
-
-    $value = $request->radar(RadarProbeTypes::SSL_COLD);
-
 **SSL_RTT**
 
 *(real)* Response time for requests over HTTPS.
@@ -1324,40 +1140,6 @@ Example:
 
     $value = $request->radar(RadarProbeTypes::SSL_KBPS_MOB);
 
-**STREAM_BUFFER_MOB**
-
-*(real)* Buffer events per minute for HTTP streaming on mobile networks.
-
-Example:
-
-    $value = $request->radar(RadarProbeTypes::STREAM_BUFFER_MOB);
-
-**STREAM_COLD_MOB**
-
-*(real)* Time to connect and warm any CDN caches for HTTP streaming on
-mobile networks.
-
-Example:
-
-    $value = $request->radar(RadarProbeTypes::STREAM_COLD_MOB);
-
-**STREAM_AVAIL_MOB**
-
-*(real)* Percentage of successful visits for HTTP streaming on mobile
-networks; returns a number from 0-100.
-
-Example:
-
-    $value = $request->radar(RadarProbeTypes::STREAM_AVAIL_MOB);
-
-**STREAM_KBPS**
-
-*(real)* HTTP streaming throughput.
-
-Example:
-
-    $value = $request->radar(RadarProbeTypes::STREAM_KBPS);
-
 **HTTP_NAV_DOM_MOB**
 
 *(real)* DOM load time measured using the Navigation Timinig API on mobile
@@ -1379,14 +1161,6 @@ Defined as: responseStart - requestStart
 Example:
 
     $value = $request->radar(RadarProbeTypes::SSL_NAV_SEND_MOB);
-
-**STREAM_COLD**
-
-*(real)* Time to connect and warm any CDN caches for HTTP streaming.
-
-Example:
-
-    $value = $request->radar(RadarProbeTypes::STREAM_COLD);
 
 
 ## Request
