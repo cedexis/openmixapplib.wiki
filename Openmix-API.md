@@ -49,8 +49,8 @@ function init(config) {
 
 This onRequest function is called for each DNS request to generates the DNS response. 
 
-* **request** - *(Request)* - Contains infomation about the current request.
-* **response** - *(Response)* - Used for specfying the DNS decision response and diagnostic data.
+* **request** - *(Request)* - Contains information about the current request.
+* **response** - *(Response)* - Used for specifying the DNS decision response and diagnostic data.
 
 ```javascript
 function onRequest(request, response) {
@@ -71,7 +71,7 @@ The Configuration object is used to define the input requirements of the applica
 
 * **alias** - *(string)* - Provider alias name.
 
-Makes the probe data for the specified provider avilable to the Openmix application and makes the provider decisions available for reporting. The alias name is specifed as part of the provider defintion.   
+Makes the probe data for the specified provider available to the Openmix application and makes the provider decisions available for reporting. The alias name is specified as part of the provider definition.   
 
 Providers can be used without being declared in an Openmix application however the decisions for the provider will not be aggregated in the reporting. 
 
@@ -133,11 +133,11 @@ Market codes are two upper case characters. The following market values are avai
 
 * **query_name** - *(string)* - Name of HTTP query string value to retrieve.
 
-*HTTP ONLY* - Returns a string containing the specfied querystring value from the HTTP URI. If the query name does not exist null is returned.
+*HTTP ONLY* - Returns a string containing the specified querystring value from the HTTP URI. If the query name does not exist null is returned.
 
 **getProbe(probe_name)**
 
-* **probe_name** - *(string)* - Name of probe values to retreive from providers.
+* **probe_name** - *(string)* - Name of probe values to retrieve from providers.
 
 Returns an object that includes the specified probe values of each provider. A provider that does not have the specified probe is not present in the object. 
 
@@ -155,9 +155,16 @@ function onRequest(request, response) {
 
 **getData(feed_name)**
 
-* **feed_name** - *(string)* - Name of provier feed to retreive.
+* **feed_name** - *(string)* - Name of provider feed to retrieve.
 
-Returns an object that includes the data for the specfied provider. The object names and values are strings and values should to be converted to a number. 
+Returns an object that includes the data for the specified provider. 
+
+| Value | Description | 
+|-------|-------------|
+| fusion | Data from a Fusion feed configured for the application |
+| sonar | Availability status from configured Sonar checks | 
+
+Note: All of the values in the returned object are strings and should be converted to a number if math operators are used. 
 
 ```javascript
 function onRequest(request, response) {
@@ -371,7 +378,7 @@ The following probe values are available:
 
 ### Data Format
 
-The object returned from request.getProbe contains the probe value for each provider. If a provider does not have the specified value, an empty object will be returned for the provider.
+The object returned from request.getProbe() contains the probe value for each provider. If a provider does not have the specified value, an empty object will be returned for the provider.
 
 ```javascript
 {
@@ -391,7 +398,7 @@ The object returned from request.getProbe contains the probe value for each prov
 
 ## Fusion
 
-Fusion data is retrieved for the Openmix application with the request.getData() function. The data is retrieved as a JSON object which can be parsed by the application.
+Fusion data is retrieved for the Openmix application with the request.getData() function called with 'fusion' as the parameter. The data is retrieved as a JSON object which can be parsed by the application.
 
 ### Retrieving Data
 
@@ -412,7 +419,7 @@ function onRequest(request, response) {
 
 ### Data Format
 
-The Fusion feed can be of any json format as dictated by the Fusion recipe. However, there is a common format that Fusion feeds can use in order to be compatible across multiple feeds. 
+The Fusion feed can be of any JSON format as dictated by the Fusion recipe. However, there is a common format that Fusion feeds can use in order to be compatible across multiple feeds. 
 
 ```javascript
 {
