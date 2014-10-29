@@ -325,31 +325,6 @@ The following probe values are available:
 | HTTP Throughput | http_kbps | Integer |  Throughput time for large objects, generally 100KB |
 | HTTP Throughput | http_rtt_kbps | Integer |  Throughput time for large objects, generally 100KB |
 
-**HTTP Mobile:**
-
-| Data | Name | Format | Description |
-|------|------|--------|-------------|
-| HTTP Availability (Mobile) | http_avail_mob | Integer |  Percentage of successful visits on mobile networks; returns a number from 0-100. |
-| HTTP Response Time (Mobile) | http_rtt_mob | Integer |  Response time for mobile networks. |
-| HTTP Throughput (Mobile) | http_kbps_mob | Integer |  Measures throughput time for large objects, generally 100KB, on mobile networks. |
-
-**HTTPS:**
-
-| Data | Name | Format | Description |
-|------|------|--------|-------------|
-| SSL Availability | ssl_avail | Integer |  Percentage of successful visits for requests over HTTPS; returns a number from 0-100. |
-| SSL Response Time | ssl_rtt | Integer |  Response time for requests over HTTPS. |
-| SSL Throughput | ssl_kbps | Integer |  Measures throughput time for large objects, generally 100KB, for requests over HTTPS. |
-
-
-**HTTPS Mobile:**
-
-| Data | Name | Format | Description |
-|------|------|--------|-------------|
-| SSL Availability (Mobile) | ssl_avail_mob | Integer |  Percentage of successful visits for requests over HTTPS on mobile networks; returns a number from 0-100. |
-| SSL Response Time (Mobile) | ssl_rtt_mob | Integer |  Response time for requests over HTTPS on mobile networks. |
-| SSL Throughput (Mobile) | ssl_kbps_mob | Integer |  Measures throughput time for large objects, generally 100KB, for requests over HTTPS on mobile networks. |
-
 **HTTP Streaming:**
 
 | Data | Name | Format | Description |
