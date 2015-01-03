@@ -86,7 +86,10 @@ The Request object provides information about the current DNS request.
 
 | Name | Type | Description |
 |:-----|:-----|-------------|
-| asn     | Integer | The Autonomous System Number for the network from which the request originated |
+| asn | Integer | The Autonomous System Number for the network from which the request originated. |
+| country | String | The ISO code assigned to the country from which the request originated. |
+| region | String | A string representing the sub-country region from which the request originated. |
+| state | String | A string representing the state from which the request originated. |
 | market | String | A two-letter code identifying the geographic market where the request's nameserver is located.|
 | ip_address | String | The IP address of the DNS resolver from which the request originated.|
 | hostname_prefix | String | Any dotted portion of the domain name preceding the app id. <br><br>For example, if the DNS request is made for prefix.2-01-29a4-002d.cdx.cedexis.net, then request.hostname_prefix will be set to "prefix" | 
@@ -105,6 +108,24 @@ Country strings are formatted as ISO 3166-1 alpha-2 country codes. Some example 
 | ... | ... |
 
 See [ISO codes on Wikipedia](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) for the full list.
+
+**Region**
+
+Region strings are a combination of the parent country ISO code and the name of the region. All regions are contained within a single country. Region names that contain spaces are concatenated to one word.
+
+The region strings are of the format:
+Region: XX-R-YYY
+
+where XX is the country ISO code, YYY is the region name.
+
+**State**
+
+State strings are a combination of the parent country ISO code and the name of the state. All state are contained within a single country. State names that contain spaces are concatenated to one word.
+
+The state strings are of the format:
+Region: XX-S-YYY
+
+where XX is the country ISO code, YYY is the state name.
 
 **Market**
 
@@ -325,9 +346,11 @@ function onRequest(request, response) {
     var fusion = request.getData('fusion');
 
     // fusion = {
-    //     'health_score": {
-    //         'unit': "0-5",
-    //         'value': 5
+    //     'provider_1': 
+    //         'health_score': {
+    //             'unit': "0-5",
+    //             'value': 5
+    //         }
     //     }, 
     //     ...
     // }  
@@ -340,9 +363,11 @@ The Fusion feed can be of any JSON format as dictated by the Fusion recipe. Howe
 
 ```javascript
 {
-    'health_score": {
-        'unit': "0-5",
-        'value': 5
+    'provider_name':
+        'health_score": {
+            'unit': "0-5",
+            'value': 5
+        }
     }, 
     ...
 }  
