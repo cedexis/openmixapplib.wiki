@@ -38,20 +38,13 @@ To make it easy to begin working on a new Openmix application, a basic template 
 
 Here are some of the important files and directories provided by the template:
 
-app.js
-    This file contains your Openmix application code.  You will extend this class to add functionality
-    to your application.  To deploy your application, you will upload this
-    file to our servers via the [Cedexis customer portal](https://portal.cedexis.com).
+* **app.js** -  This file contains your Openmix application code.  You will extend this class to add functionality to your application.  To deploy your application, you will upload this file to our servers via the [Cedexis customer portal](https://portal.cedexis.com).
 
-run-tests.sh
-    This file provides an easy way to run the unit tests.
+* **run-tests.sh** - This file provides an easy way to run the unit tests.
 
-validate-js.sh
-    This file provides an easy way to run the JSHint validation scripts.
+* **validate-js.sh** - This file provides an easy way to run the JSHint validation scripts.
 
-tests/test.js
-    This file contains a basic test suite that you can extend to exercise
-    the code in your application class.
+* **tests/test.js** - This file contains a basic test suite that you can extend to exercise the code in your application class.
 
 ### Execute Your Project's Test Suite
 
@@ -106,7 +99,7 @@ application.  This includes:
 The application object's `init` method is executed exactly once, immediately
 following instantiation.
 
-#### The onRequest method
+#### The `onRequest` method
 
 This method contains the application's per-request business logic.  It is called
 whenever the application receives a request, and is expected to select a
