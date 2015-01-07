@@ -32,8 +32,8 @@ There are multiple ways to install node.js. Choose the method that works best fo
 The node.js binaries can be downloaded at: http://nodejs.org/download/ 
 
 * Download the tar files with the binary files
-* Open a terminal to the directory you would like to install node
-* Untar the binary files
+* Open a terminal to the directory where you would like to install node.js
+* Untar the binary files:
 
     $ tar xzf /path/to/node-<version>-<platform>-<arch>.tar.gz
 
