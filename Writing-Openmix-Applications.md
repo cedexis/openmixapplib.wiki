@@ -14,9 +14,9 @@ We encourage you to look through the code and tests for the applications in the 
 
 ## Setup
 
-Openmix applications are written in JavaScript and use [node.js](http://nodejs.org/) to execute. node.js needs to be installed in order to run tests. 
+Openmix applications are written in JavaScript and use [node.js](http://nodejs.org/) to execute. node.js needs to be installed in order to run tests. refer to [[Setting Up|Setting-Up] for more information on how to install node.js in your environment.  
 
-After npm is installed, open the terminal to the `openmixapplib/apps/<app_name>/` directory and install app dependencies with the following command:
+After node is installed, open the terminal to the `openmixapplib/apps/<app_name>/` directory and install app dependencies with the following command:
 
     $ npm install
 
