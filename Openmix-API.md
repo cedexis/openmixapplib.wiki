@@ -309,7 +309,7 @@ The following probe values are available:
 |------|------|--------|-------------|
 | HTTP Availability | avail | Integer |  Percentage of successful visits; returns a number from 0-100. |
 | HTTP Response Time | http_rtt | Integer |  Response time |
-| HTTP Throughput | http_kbps | Integer |  Throughput time for large objects, generally 100KB |
+| HTTP Throughput | http_kbps | Integer |  Throughput in KBPS for large objects, generally 100KB |
 
 
 ### Data Format
