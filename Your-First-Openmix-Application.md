@@ -1,32 +1,26 @@
 # Your First Openmix Application
 
-This page describes a really quick and easy way to create a working application
+This page describes a quick and easy way to create a working application
 by building on the examples in this library. Although this is meant as a basic
-walkthrough, some experience with PHP or a similar language will be useful.
+walk through, some experience with javaScript or a similar language will be useful.
 
-If you're looking for an in-depth look at writing Openmix applications from
-scratch, check out
+For an in-depth look at writing Openmix applications from scratch, check out
 [[Writing Openmix Applications|Writing-Openmix-Applications]].
 
 ## Before Getting Started
 
 Before anything else make sure that your system has everything needed for
-Openmix application development. You'll install the [PHP](http://www.php.net/)
-interpreter and [PHPUnit](https://github.com/sebastianbergmann/phpunit/) which
+Openmix application development. You'll install the 
+[JavaScript interpreter](http://www.nodejs.org/) which
 will let you test your Openmix application on your local computer. This
 provides valuable feedback during development and helps to ensure that your
 application behaves exactly as you expect.
 
-To install PHPUnit and its prerequesites, check the page describing how to set
-things up on your system:
-
-* [[Windows setup|Setting-Up---Windows]]
-* [[Mac OS X setup|Setting-Up---Mac]]
-* [[Linux setup|Setting-Up---Linux]]
+To install node.js and its prerequisites, please refer to the [[setup instructions|Setting-Up]].
 
 ## Getting Started
 
-With PHPUnit successfully installed,
+With node successfully installed,
 [download the Openmix application library](https://github.com/cedexis/openmixapplib/zipball/master)
 and unzip this file to your local drive. You'll see directories for each of the
 applications in the Openmix Application Library.
@@ -34,618 +28,415 @@ applications in the Openmix Application Library.
 We'll be exploring the basic performance and availability application for the
 rest of this tutorial. The two files we'll be looking at are: 
 
-* *apps/perf-and-availability/app/OpenmixApplication.php* - the Openmix application
-* *apps/perf-and-availability/tests/OpenmixApplicationTests.php* - the unit tests for
+* *apps-javascript/optimal-rtt/app.js* - the Openmix application
+* *apps-javascript/optimal-rtt/test/tests.js* - the unit tests for
   the application
 
 Open a command window (cmd.exe or PowerShell, on Windows) and navigate to the
-tests directory.  Since you've already installed PHPUnit, you can run the test
-code now.  Here's the command to run the tests, followed by typical output
+"optimal-rtt" directory. 
 
-    $ phpunit OpenmixApplicationTests.php 
-    PHPUnit 3.6.7 by Sebastian Bergmann.
-    
-    ..
-    Test: 0
-    
-    Test: 1
-    
-    Test: 2
-    
-    Test: 3
-    
-    Test: 4
-    
-    Test: 5
-    
-    
-    Time: 1 second, Memory: 5.50Mb
-    
-    OK (2 tests, 13 assertions)
+Install the application dependencies:
 
-Notice in the output the lines saying "Test: 0", "Test: 1", and so forth.  This
-is text being printed out by the unit test code in
-OpenmixApplicationTests.php, line 102.  Have a look.  Many developers find it
-useful to include such print statements, not only in the unit test code, but
-also in their Openmix app, to help in debugging.  If you put print or echo
-statements in production code, just be sure to comment them out before
-uploading your app to our servers.
+    $ npm install
+
+
+Once the dependencies are installed, you can run the application unit tests. Here's the command to run the tests, followed by typical output:
+
+    $ ./run-tests.sh
+
+    Running Openmix application unit tests
+
+    INFO [karma]: Karma v0.10.10 server started at http://localhost:9876/
+    INFO [launcher]: Starting browser PhantomJS
+    INFO [PhantomJS 1.9.8 (Mac OS X)]: Connected on socket 2esgYqMd3TSPMTcEwDW6
+    PhantomJS 1.9.8 (Mac OS X): Executed 9 of 9 SUCCESS (0.076 secs / 0.018 secs)
+
+    All unit tests passed
+
+
 
 But what is an Openmix app?  Let's look at
-apps/perf-and-availability/app/OpenmixApplication.php from top to bottom.
+apps-javascript/optimal-rtt/app.js from top to bottom.
 
-First notice the OpenmixApplication class declaration.  It encapsulates all of
-the app's business logic.  It implements the Lifecycle interface, which if you
-peek at api/Lifecycle.php, means that it must provide concrete definitions for
-two methods: init and service.
+First notice the OpenmixApplication object declaration. It encapsulates the functions that are called as part of the Openmix application execution. It provides two functions as part of the Openmix interface: `init` and `onRequest`.
 
 The init method is called exactly once, when the app is first initialized.  Here,
-the app must declare what input data it expects to use, and what response
-options and reason codes are available.
+the application must declare what input data it expects to use.
 
-The service method is called once for every DNS request.  It draws data from the
+The onRequest method is called once for every DNS request.  It draws data from the
 API, makes a decision about what provider to select, and optionally specifies a
 reason code, which is metadata describing why the decision was made.
 
-```php
-public $servers = array(
-    'origin' => 'origin.customer.net',
-    'thiscdn' => 'www.customer.net.thiscdn.net');
-
-private $reasons = array(
-    'Best performing server selected' => 'A',
-    'Data problem' => 'B',
-    'All servers eliminated' => 'C');
-
-private $ttl = 20;
-
-private $availabilityThreshold = 90;
+```javascript
+providers: {
+    'foo': {
+        cname: 'www.foo.com',
+    },
+    'bar': {
+        cname: 'www.bar.com',
+    },
+    'baz': {
+        cname: 'www.baz.com',
+        padding: 0,
+    },
+    'qux': {
+        cname: 'www.qux.com',
+    }
+},
+// The minimum availability score that providers must have in order to be considered available
+availability_threshold: 90,
+default_provider: 'foo',
+default_ttl: 90,
 ```
 
-Lines 9 and 13, define a couple of private data members of the OpenmixApplication
-class, `$servers` and `$reasons`.  These are PHP arrays containing the available
-providers and selection reasons, respectively.  $servers maps provider alias
-to a CNAME.  `$reasons` maps user-friendly descriptions to letters.  We do it this
-way and not the other way around so that the user-friendly description can be
-used in the service method, causing the code to be self-documenting.  Both of
-these arrays being member variables of the `OpenmixApplication` class, they are
-referred to as `$this->servers` and `$this->reasons` in class methods.
+Line 9 is an array of data objects that define the providers that are available to use in the Openmix application. In the providers array, the property name, such as 'foo', defines the name of the provider to which the application can refer. Each provider includes a 'cname' property that specifies the cname that will be used for the Openmix decision if the provider is chosen. 
 
-Lines 18 and 20 define two more member variables, `$ttl` and `$availabilityThreshold`.
-`$ttl` is the default TTL value that will be used.  `$availabilityThreshold` is the
-percentage availabability below which a provider is not considered a candidate for
-selection.
+The following lines define three more variables `availability_threshold`, `default_provider` and `default_ttl`. 
+`availability_threshold` is the availability below which a provider is not considered a candidate for selection. `default_provider` is the provider that will be chosen by default if no other provider meets the criteria specified. `default_ttl` is the default TTL value that will be used.
 
-The `init` method begins at line 25.  In accordance with the `Lifecycle` interface,
-it accepts one argument, which is expected to implement the `Configuration`
-interface defined in api/Configuration.php.  The `init` method starts by declaring
-two data inputs, round-trip time (RTT) and availability, with this pair of
-statements
+All member variables defined in the OpenmixApplication handler object are available in the `init` and `onRequest` functions via the `settings` object. For example, the default ttl is available by referring to the `settings.default_ttl` variable.
 
-```php
-$config->declareInput(
-    RadarProbeTypes::HTTP_RTT,
-    implode(',', array_keys($this->servers)));
+The `init` handler function begins at line 73. The `init` handler accepts one argument that contains the settings defined in the application handler. The `init` handler function calls the `do_init` function on line 92, where the work for initialization is actually contained. 
 
-$config->declareInput(
-    RadarProbeTypes::AVAILABILITY,
-    implode(',', array_keys($this->servers)));
+```javascript
+this.do_init = function(config) {
+    var i = aliases.length;
+
+    while (i --) {
+        config.requireProvider(aliases[i]);
+    }
+};
 ```
 
-The second argument to `declareInput` is a comma-separated list of provider
-aliases.  This example shows a quick, often-used way of producing this.
+In the `do_init` function, the providers that are available during for decisions are declared. The `requireProvider` function is called with the alias and cname of each provider. Platforms are registered so that they can be made available for reporting and analysis. 
 
-    Round trip time and availability are examples of Radar probe types,
-    the full list of which can be seen in api/RadarProbeTypes.php.
-
-On lines 35-38 in the `init` method, the app declares the response options, i.e.
-what providers should be available for selection during a DNS request, by
-looping over the $servers array defined earlier
-
-```php
-foreach ($this->servers as $alias => $cname)
-{
-    $config->declareResponseOption($alias, $cname, $this->ttl);
-}
-```
-
-Similarly, on lines 40-43, the app declares the reason codes that it expects
-to use when making selections, looping over the $reasons array defined
-earlier
-
-```php
-foreach ($this->reasons as $code)
-{
-    $config->declareReasonCode($code);
-}
-```
-
-That's it for the `init` method.  Next is defined the `service` method.  This is
+That's it for the `init` method.  Next is defined the `onRequest` method.  This is
 the real workhorse of an Openmix app, since it gets called for each and every
 DNS request that Openmix services.  Therefore, it should be written to perform
-as well as possible.
+as efficiently as possible.
 
-The service method takes 3 arguments:
+The `onRequest` method takes 2 arguments:
 
-- `$request`, a `Request` object (see api/Request.php)
-- `$response`, a `Response` object (see api/Response.php)
-- `$utilities`, a `Utilities` object (see api/Utilities.php)
+- `$request`, a `Request` object
+- `$response`, a `Response` object
 
-The first thing the `service` method does is obtain the round-trip time by calling
+The first thing the `onRequest` method does, on line 110, is obtain the availability for all of the platforms by calling:
 
-```php
-$rtt = $request->radar(RadarProbeTypes::HTTP_RTT);
+```javascript
+var avail = request.getProbe('avail'),
 ```
-    
-Now the `$rtt` variable contains an array of average RTT values for the user's
+
+This function call returns an object that contains the RUM availability of each provider configured for the application. Providers with availability that falls below the availability threshold, specified in the `availability_threshold` variable on line 31, are filtered from the list of providers able for selection in the decision.
+
+The filtering of available providers is done in the `filter_candidates` function:
+
+```javascript
+function filter_candidates(candidate, alias) {
+    var provider = settings.providers[alias];
+    // Considered only available providers in the provider countries/markets/asn
+    return (candidate.avail !== undefined && candidate.avail >= settings.availability_threshold)
+        && (provider.countries === undefined || provider.countries.indexOf(request.country) !== -1)
+        && (provider.markets === undefined || provider.markets.indexOf(request.market) !== -1)
+        && (provider.asns === undefined || provider.asns.indexOf(request.asn) !== -1);
+}
+```
+
+After the unavailable providers are filtered from the list of candidates, the HTTP round-trip response time for providers is retrieved. The providers are then ranked based on the round-trip time.
+
+```javascript
+request.getProbe('http_rtt'),
+```
+
+The `getProbe('http_rtt')` call returns a Javascript object that contains an array of average RTT values for the user's
 network, keyed by provider alias.  It might look something like this
 
-```php
-Array
-(
-    [origin] => 208
-    [thiscdn] => 299
-)
-```
-
-Next the app demonstrates a bit of *defensive code*::
-
-```php
-if (is_array($rtt)) {
-    ...
-}
-else
+```javascript
 {
-    $response->setReasonCode($this->reasons['Data problem']);
-}
-$utilities->selectRandom();
-```
-
-This provides a quick sanity check to determine if the previous call really
-returned an array.  If not, the app immediately defaults to random selection,
-and indicates with the selection of code 'B' that it encountered a data
-problem.
-
-**Question:** How do we know it selected code 'B' with the code on line 78?
-
-**Answer:** It's what's specified in the `$reasons` array at key `Data
-problem`.
-
-Let's look at the code starting at line 55.  This is a bit more defensive code.
-Here we're being paranoid that `$rtt` might contain data for providers that are not
-in the `$servers` array, so we filter out any that aren't.
-
-So...
-
-```php
-Array
-(
-    [origin] => 208
-    [blah] => 123
-    [thiscdn] => 299
-)
-```
-
-would become...
-
-```php
-Array
-(
-    [origin] => 208
-    [thiscdn] => 299
-)
-```
-    
-This is important because attempting to select the 'blah' provider would be an
-error, triggering a [Fallback](#Fallbacks).  Now the `$candidates`
-variable contains the round-trip time data to be used going forward.
-
-Another bit of defensive code appears beginning at line 56::
-
-```php
-    if (0 < count($candidates))
-    {
-        ...
-    }
-    else
-    {
-        $response->setReasonCode($this->reasons['Data problem']);
-    }
-else
-{
-    ...
-}
-$utilities->selectRandom();
-```
-
-This is saying that if `$candidates` is now empty, it means there was no
-round-trip time data for the expected providers returned.  Default to random
-selection.
-
-The next step is to sort the $candidates array in ascending order by
-round-trip time
-
-```php
-asort($candidates);
-```
-
-```php
-Array
-(
-    [origin] => 300
-    [thiscdn] => 200
-)
-```
-    
-would become...
-
-```php 
-Array
-(
-    [thiscdn] => 200
-    [origin] => 300
-)
-```
-
-On line 61, we obtain the availability data similar to how we obtained the
-round-trip time data earlier
-
-```php
-$avail = $request->radar(RadarProbeTypes::AVAILABILITY);
-```
-    
-Then we loop through the sorted $candidates array until we find a provider
-that's not below the availability threshold.  If we find one, we select it and
-a reason code, and stop.
-
-```php
-foreach (array_keys($candidates) as $alias)
-{
-    if ($avail[$alias] >= $this->availabilityThreshold)
-    {
-        $response->selectProvider($alias);
-        $response->setReasonCode($this->reasons['Best performing provider selected']);
-        return;
-    }
+    "foo": {
+        "http_rtt": 200
+    },
+    "bar": {
+        "http_rtt": 199 
+    },
+    "baz": {
+        "http_rtt": 198
+    },
+    // providers without data will not be included in this object
 }
 ```
-    
-If the loop terminates on its own, without a provider being selected, then we
-just select the most available provider.  We start by sorting the `$avail` array
-in descending order by availability score.
 
-```php
-arsort($avail);
+The first thing the application does with the round-trip time probe values is filter out any providers that don't have an RTT value and filter out any providers returned from the `getProbe` call that we don't have specified in our `providers` array. This defensive programming allows us to add or remove providers from the application or Openmix configuration without unwanted side-effects. If a provider is selected that is not configured in the application, it may trigger a [Fallback](#Fallbacks).
+
+```javascript
+candidates = join_objects(candidates, request.getProbe('http_rtt'), 'http_rtt');
+candidate_aliases = Object.keys(candidates);
 ```
 
-Then we simply select the first provider in the sorted array.
+The application does a check to see if only one provider has an RTT value. If so, it sets a variable with that provider rather than doing additional processing. The code sets the desired provider and the TTL for the response. 
 
-```php
-$response->selectProvider(key($avail));
+The response also sets the reason code for the response. The reason code is a code that is logged along with the response that allows for debugging information. It can be accessed through the Openmix logs to provide visibility into the reason for a decision. The reason code is not returned as part of the response and is only used for logging and analysis in the Openmix platform.
+
+```javascript
+if (candidate_aliases.length === 1) {
+    decision_provider = candidate_aliases[0];
+    decision_reasons.push(all_reasons.optimum_server_chosen);
+    decision_ttl = decision_ttl || settings.default_ttl;
+}
 ```
 
-Lastly, we choose a reason code, and stop.
+**Question:** How do we know it selected code 'A' with the code on line 178?
 
-```php  
-$response->setReasonCode($this->reasons['All providers eliminated']);
-return;
+**Answer:** It's what's specified in the `all_reasons` object at key `optimum_server_chosen`.
+
+If there is more than 1 provider returned, the application chooses the provider with the best performance. It calls the `get_lowest` function which returns the provider with the lowest round-trip time. 
+
+```javascript
+else if (candidate_aliases.length !== 0) {
+    decision_provider = get_lowest(candidates, 'http_rtt');
+    decision_reasons.push(all_reasons.optimum_server_chosen);
+    decision_ttl = decision_ttl || settings.default_ttl;
+}
+```
+
+The application then deals with the case where there are no providers with RTT data. The code below chooses the default provider configured for the application on line 66. It also sets the ttl to be the value used when an error occurs and sets the reason code to the value for `all_reasons.no_available_servers` so that the logs reflect why the fallback was returned..
+
+```javascript
+if (decision_provider === '') {
+    decision_provider = settings.default_provider;
+    decision_ttl = decision_ttl || settings.error_ttl;
+    decision_reasons.push(all_reasons.no_available_servers);
+}
+```
+
+Finally, the application sets the response values with the variables that were set during processing. The `response.respond` method specifies the provider key and the CNAME for the response. Similarly, the `response.setTTL` and `response.setReasonCode` functions set the corresponding values for the response.
+
+```javascript
+response.respond(decision_provider, override_cname + settings.providers[decision_provider].cname);
+response.setTTL(decision_ttl);
+response.setReasonCode(decision_reasons.join(','));
 ```
 
 That's the basic "Performance with Availability Threshold" app, the basis for
 many real-world customer apps.
 
+
 ## Unit Testing
 
-Now have a look at perf-with-availability/tests/OpenmixApplicationTests.php.
-Although we can't really describe PHPUnit in great depth within the scope of
-this document, we will do a walkthrough of this file and describe what it's
-doing when you run PHPUnit against it.
+Unit tests are used to verify that the application logic is valid and performs as expected. It allows you to pass test values into your Openmix application and show the expected decisions are made based on known criteria. It is strongly suggested that you create unit tests that validate your application logic so that you have confidence the Openmix routing is working as expected. Always run your unit tests before you upload a new version of your Openmix application.
 
-Line 3 imports tests/TestHelper.php, which sets up the environment for running
-the tests with PHPUnit, setting environment variables and further importing
-the files that define the Openmix API.
+Now have a look at *optimal-rtt/test/tests.js*. 
 
-Line 4 imports the Openmix app.
+Although we can't really describe karma and unit testing in great depth within the scope of
+this document, we will do a walk-through of this file and describe what it's
+doing when you run the tests in it.
 
-```php
-require_once 'TestHelper.php';
-require_once(APP_DIR . '/PerformancesAndAvailabilityThreshold.php');
+Line 4 imports the `do_init` function that will be tested in the Openmix app. Similarly, the `handle_request` function is imported on line 51.
+
+```javascript
+module('do_init');
+
+...
+
+module('handle_request');
 ```
 
-Notice the `OpenmixApplicationTests` class declaration beginning on line 6.  Unlike the
-`OpenmixApplication` class, it can be named anything you want, but it must extend
-the `PHPUnit_Framework_TestCase` class.  This parent class provides a variety of
-methods that we'll use inside test methods.
+The `test_init` function sets up an easy way to test the `do_init` function which is run once at application start on each Openmix server on which it runs. It declares some generic data to pass into the OpemixApplication and a generic setup/test/assert process. Tests use this function to pass in test data without needing to re-do the testing logic.  
 
-```php
-class OpenmixApplicationTests  extends PHPUnit_Framework_TestCase
-{
-    ...
+```javascript
+function test_init(i) {
+    return function() {
+
+        var sut = new OpenmixApplication(i.settings),
+            config = {
+                requireProvider: this.stub()
+            },
+            test_stuff = {
+                instance: sut,
+                config: config
+            };
+
+        i.setup(test_stuff);
+
+        // Test
+        sut.do_init(config);
+
+        // Assert
+        i.verify(test_stuff);
+    };
+}
 ```
 
-The `OpenmixApplicationTests` class contains two methods: `init` and `service`.
-Although these happen to mirror the method names used in the `OpenmixApplication` class,
-there is no requirement that they do so.  In fact, there are no requirements about
-the names and number of test methods.  You could define 10 different test
-methods each testing something different, or one big test method to test
-everything.  You could even break the test code into multiple classes and files,
-although we won't cover doing that here.  How you organize the test code is
-entirely up to you. But for simplicity's sake, many test suites do typlically
-mirror the Openmix application class under test (or at least start out that way),
-as the Performance and Availability example does.
+The function uses function properties to setup the test. The `setup` function on line 18 is used create the environment data for the test and `verify` on line 24 provides the test a way to verify the test specific conditions.
 
-One thing to note is that each test method is adorned with the following
-[docblock](http://en.wikipedia.org/wiki/PHPDoc#DocBlock_Description_Details)
-comment
+The first test should help illustrate the process. Tests are contained in a `test` function call. The first argument for the function is the test description (in the test below it is called 'basic') and the second is the function it the test will use. The test calls the `test_init` generic test function with properties for `settings`, `setup` and `verify`. 
 
-```php
-    /**
-     * @test
-     */
-    function init() { ... }
+```javascript
+test('basic', test_init({
+    settings: {
+        providers: {
+            'foo': {
+                cname: 'www.foo.com',
+                padding: 0
+            },
+            'bar': {
+                cname: 'www.bar.com',
+                padding: 0
+            }
+        }
+    },
+    setup: function() {
+        return;
+    },
+    verify: function(i) {
+        equal(i.config.requireProvider.callCount, 2);
+        equal(i.config.requireProvider.args[1][0], 'foo');
+        equal(i.config.requireProvider.args[0][0], 'bar');
+    }
+}));
 ```
 
-The `@test` tag marks the subsequent method as a test, each of which PHPUnit will
-execute when run against the file.
+The settings are used to setup the providers and defaults for the test run. Setup can be used to run additional code on test initialization. Verify is used to check that the expected output is generated. For `do_init` tests, you will want to verify that the providers and other settings are set correctly. For this test, it checks that the providers are both set and named correctly. `handle_response` tests will usually check the decision criteria to ensure that the expected decision is made with the passed-in inputs. 
 
-
-**Warning** Since there are methods named init and service in both
-the `OpenmixApplication` and `OpenmixApplicationTests` classes, we have to be
-clear in this document which one we're talking about at all times.  We'll
-preface each with the class name like this:
-
-* `OpenmixApplication::init`
-* `OpenmixApplicationTests::init`
-* `OpenmixApplication::service`
-* `OpenmixApplicationTests::service`
-
-The `init` test method is designed to test the `OpenmixApplication::init` method.
-It asserts that proper methods are called on the `$config` object that gets passed
-in.  Line 14 defines a `$providers` array.  Line 18 defines a `$reasons` array.
-Line 20 defines a `$config` mock object.  A mock object is a "stand-in" for some
-object that will be exercised in the production code.  We can set "expectations"
-on which of its methods are called and the return values from those calls.
-
-    When PHPUnit executes a test method, it watches the calls made on any mock
-    objects that you create.  If any expected calls are not made, aren't made in
-    the expected order, or without the expected arguments, PHPUnit displays an
-    error in the test output.
-
-Lines 24-26 create an expectation that the `declareInput` method will be called on
-the `$config` object with the Radar round-trip time probe type and the comma-separated
-list of provider aliases.  In other words...
-
-```php
-$config->expects($this->at($callIndex++))
-    ->method('declareInput')
-    ->with(RadarProbeTypes::HTTP_RTT, 'origin,thiscdn');
+```javascript
+test('basic', test_init({
+    settings: {
+        providers: {
+            'foo': {
+                cname: 'www.foo.com',
+                padding: 0
+            },
+            'bar': {
+                cname: 'www.bar.com',
+                padding: 0
+            }
+        }
+    },
+    setup: function() {
+        return;
+    },
+    verify: function(i) {
+        equal(i.config.requireProvider.callCount, 2);
+        equal(i.config.requireProvider.args[1][0], 'foo');
+        equal(i.config.requireProvider.args[0][0], 'bar');
+    }
+}));
 ```
 
-...in `OpenmixApplicationTests::init` asserts that the **first** call made on
-`$config` in `OpenmixApplication::init` is...
+The `handle_request` tests simulate the code that runs each time a request is made to the Openmix application. Similarly to `test_init`, the `test_handle_request` provided a generic test function that can be used to simplify the individual tests. 
 
-```php
-$config->declareInput(
-    RadarProbeTypes::HTTP_RTT,
-    implode(',', array_keys($this->providers)));
+```javascript
+function test_handle_request(i) {
+    return function() {
+        var sut = new OpenmixApplication(i.settings),
+            request = {
+                getProbe: this.stub()
+            },
+            response = {
+                respond: this.stub(),
+                setTTL: this.stub(),
+                setReasonCode: this.stub()
+            },
+            test_stuff = {
+                instance: sut,
+                request: request,
+                response: response
+            };
+
+        i.setup(test_stuff);
+
+        // Test
+        sut.handle_request(request, response);
+
+        // Assert
+        i.verify(test_stuff);
+    };
+}
 ```
 
-Similarly, lines 28-30 assert that the **second** call made on `$config` is
+Each test is with a `test` function call. The callback function passed to the `test` function is split into three parts: setting, setup and verification.
 
-```php
-$config->declareInput(
-    RadarProbeTypes::AVAILABILITY,
-    implode(',', array_keys($this->providers)));
+```javascript
+test('foo fastest', test_handle_request({ ... }
 ```
 
-Lines 32-37 loop over the `$providers` array and create expectations that the
-**third** and **fourth** calls made on `$config` are
+The settings pass in the configured providers in the `providers` object and the application defaults below that.
 
-```php
-$config->declareResponseOption('origin', 'origin.customer.net', 20);
-$config->declareResponseOption('thiscdn', 'www.customer.net.thiscdn.net', 20);
+```javascript
+    settings: {
+        providers: {
+            'foo': {
+                cname: 'www.foo.com',
+                padding: 0
+            },
+            'bar': {
+                cname: 'www.bar.com',
+                padding: 0
+            }
+        },
+        availability_threshold: 90,
+        market_to_provider: {},
+        country_to_provider: {},
+        conditional_hostname: {},
+        geo_override: false,
+        geo_default: false,
+        default_provider: 'foo',
+        default_ttl: 20,
+        error_ttl: 10
+    },
 ```
 
-Lines 39-44 loop over the `$reasons` array and create expectations that the last
-three calls made on `$config` are
+The setup property allows you to configure the probe data that will be returned to the application. With this, you can test the logic of the application with different provider performance. For example, you can set the availability all of the providers to less than the threshold and verify that the fallback provider is returned.  
 
-```php
-$config->declareReasonCode('A');
-$config->declareReasonCode('B');
-$config->declareReasonCode('C');
-```
-    
-Lastly, lines 46 and 47 create an `OpenmixApplication` object and call it's `init`
-method, passing it our mock `Configuration` object, `$config`.
-
-```php
-$app = new OpenmixApplication();
-$app->init($config);
+```javascript
+    setup: function(i) {
+        i.request.getProbe.onCall(0).returns({
+            foo: { avail: 100 },
+            bar: { avail: 100 }
+        });
+        i.request.getProbe.onCall(1).returns({
+            foo: { http_rtt: 200 },
+            bar: { http_rtt: 201 }
+        });
+    },
 ```
 
-The `OpenmixApplicationTests::service` definition begins on line 53.
+The availability for each provider can be specified with the `avail` property and the http round-trip time with the `http_rtt` property. One thing to note is that the stubs are based on the order the `getProbe` functions are called. For example, if you move the RTT probe retrieval before the availability probe, you will need to update the tests to switch the order of the data returned.
 
-Lines 55-114 define a `$testData` array, each element of which is another array
-containing the parameters for a specific set of runtime conditions and expected
-results. Here's an example of one
+The `verify` function ensures the expected provider is selected. The `equal` function allows you to test that the correct provider is selected by the application. 
 
-```php
-//both are above avail threshold and origin is fastest
-array(
-    'rtt' => array('origin' => 201, 'thiscdn' => 202),
-    'avail' => array('origin' => 100, 'thiscdn' => 100),
-    'expectedAlias' => 'origin',
-    'expectedReasonCode' => 'A'
-),
+```javascript
+    verify: function(i) {
+        equal(i.response.respond.callCount, 1, 'Verifying respond call count');
+        equal(i.response.setTTL.callCount, 1, 'Verifying setTTL call count');
+        equal(i.response.setReasonCode.callCount, 1, 'Verifying setReasonCode call count');
+
+        equal(i.response.respond.args[0][0], 'foo', 'Verifying selected alias');
+        equal(i.response.respond.args[0][1], 'www.foo.com', 'Verifying CNAME');
+        equal(i.response.setTTL.args[0][0], 20, 'Verifying TTL');
+        equal(i.response.setReasonCode.args[0][0], 'A', 'Verifying reason code');
+    }
+}));
 ```
 
-We'll see how these are used later, but you can see the following data provided:
-round-trip time, availability scores, the expected provider alias, and the
-expected reason code.
+The provider alias and CNAME are verified by testing the arguments passed to the `respond` function. The provider alias is the first argument and the CNAME is the second. The arguments are addressed as a 0-based array so the alias is [0] and the CNAME is [1].
 
-Beginning on line 117, we loop over the `$testData` array
-
-```php
-foreach ($testData as $i)
-{
-    ...
+```javascript
+        equal(i.response.respond.args[0][0], 'foo', 'Verifying selected alias');
+        equal(i.response.respond.args[0][1], 'www.foo.com', 'Verifying CNAME');
 ```
 
-Each iteration sets up and performs the test described in the array `$i`.
+The TTL is set with the `setTTL` function so you will use the `response.setTTL.args` property to access the TTL value.
 
-Line 119 is a print statement that displays the number of the current test iteration.
-
-Lines 121-123 create `Request`, `Response` and `Utilities` mock objects.
-
-Lines 127-133 conditionally creates the expectation that...
-
-```php
-$request->radar(RadarProbeTypes::HTTP_RTT);
-```
-    
-...is called **first**.
-
-Lines 136-142 conditionally creates the expectation that...
-
-```php
-array_intersect_key($rtt, $this->providers);
-```
-    
-...is called next.
-
-Lines 144-160 set up expectations that either:
-
-```php   
-$response->selectProvider($alias);
-```
-       
-...is called next, and
-    
-```php
-$utilities->selectRandom();
-```        
-
-...is never called.
-
-**or**
-
-```php    
-$utilities->selectRandom();
+```javascript
+        equal(i.response.setTTL.args[0][0], 20, 'Verifying TTL');
 ```
 
-...is called next, and `selectProvider` is never called.
-    
-Lines 162-164 simply sets the expectation that `$response->setReasonCode` is called
-last with the expected reason code.
+Similarly, the reason code is set with `setReasonCode` function and accessed by that name in the tests. This is an important response value to test because one provider can be selected for many reasons so just testing the provider does not guarantee the app is returning the expected value. Reason codes allow you to verify the reason the provider is selected and have confidence the logic is working as expected.
 
-Lines 166 and 167 create an `OpenmixApplication` object and call its service method,
-passing the mock `Request`, `Response` and `Utilities` objects configured earlier in
-the iteration.
-
-Line 168 calls `PHPUnit_Framework_TestCase::verifyMockObjects`, which performs
-all the checks on the current iteration's expectations and stops the test
-if it encounters any errors.
-
-## Going Further
-
-To demonstrate using the unit tests to develop code, let's follow a simple example:
-changing a provider CNAME.  The application currently uses a provider with the alias
-**thiscdn**, which maps to the CNAME **www.customer.net.thiscdn.net**.  We want
-to change this CNAME to **www2.customer.net.thiscdn.net**.
-
-Rather than diving into the production code, let's first modify the test code with
-the new expectation.
-
-Change lines 14-16 from
-
-```php
-$providers = array(
-    'origin' => 'origin.customer.net',
-    'thiscdn' => 'www.customer.net.thiscdn.net');
+```javascript
+        equal(i.response.setReasonCode.args[0][0], 'A', 'Verifying reason code');
 ```
 
-to
-
-```php
-$providers = array(
-    'origin' => 'origin.customer.net',
-    'thiscdn' => 'www2.customer.net.thiscdn.net');
-```
-
-Running PHPUnit now produces the following result
-
-    $ phpunit --verbose OpenmixApplicationTests.php 
-    PHPUnit 3.6.7 by Sebastian Bergmann.
-    
-    F.
-    <stuff omitted>
-    
-    Time: 0 seconds, Memory: 5.75Mb
-    
-    There was 1 failure:
-    
-    1) OpenmixApplicationTests::init
-    Expectation failed for method name is equal to <string:declareResponseOption> when invoked at sequence index 3
-    Parameter 1 for invocation Configuration::declareResponseOption('thiscdn', 'www.customer.net.thiscdn.net', 20) does not match expected value.
-    Failed asserting that two strings are equal.
-    --- Expected
-    +++ Actual
-    @@ @@
-    -'www2.customer.net.thiscdn.net'
-    +'www.customer.net.thiscdn.net'
-    
-    /Users/jacob/Documents/temp/openmixapplib/perf-and-availability/app/OpenmixApplication.php:37
-    /Users/jacob/Documents/temp/openmixapplib/perf-and-availability/tests/OpenmixApplicationTests.php:47
- 
-    FAILURES!
-    Tests: 2, Assertions: 27, Failures: 1.
-
-Since we haven't updated the production code with the new CNAME yet, this is
-exactly what we expect to see.  It's saying it was expecting the **fourth**
-call on $config in `OpenmixApplication::init` to be...
-
-```php
-$config->declareResponseOption('thiscdn', 'www2.customer.net.thiscdn.net', 20);
-```
-    
-but was...
-
-```php
-$config->declareResponseOption('thiscdn', 'www.customer.net.thiscdn.net', 20);
-```
-
-Now let's update the production code in OpenmixApplication.php
-by changing the $providers array defined at line 9 from
-
-```php
-public $providers = array(
-    'origin' => 'origin.customer.net',
-    'thiscdn' => 'www.customer.net.thiscdn.net');
-```
-
-to
-
-```php
-public $providers = array(
-    'origin' => 'origin.customer.net',
-    'thiscdn' => 'www2.customer.net.thiscdn.net');
-```
-
-Now running PHPUnit produces the desired result
-
-    $ phpunit --verbose OpenmixApplicationTests.php 
-    PHPUnit 3.6.7 by Sebastian Bergmann.
-    
-    ..
-    <stuff omitted>
-    
-    Time: 1 second, Memory: 5.50Mb
-    
-    OK (2 tests, 28 assertions)
-
-This process of writing test code first, then updating production code to pass
-the unit tests is an example of
-[Test-Driven Development](http://en.wikipedia.org/wiki/Test-driven_development>).
 
 ## <a id="Fallbacks" /> Fallbacks
 
@@ -668,13 +459,11 @@ Support](http://www.cedexis.com/support/).
 Every Openmix application has an associated fallback CNAME, which is specified
 when uploading or updating it in the Portal. Every application should be
 programmed such that all execution paths result in some kind of provider
-selection, even if it's just to call
+selection. Applications should have a default provider that is specified if no
+other code path sets a provider CNAME.
 
-```php
-$utilities->selectRandom();
-```
 
-## Going further
+## Going Further
 
 If you'd like to get deeper into writing Openmix applications, check out
 [[Writing Openmix Applications|Writing-Openmix-Applications]].
