@@ -117,19 +117,19 @@ See [ISO codes on Wikipedia](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Off
 
 **Region**
 
-Region strings are a combination of the parent country ISO code and the name of the region. All regions are contained within a single country. Region names that contain spaces are concatenated to one word.
+Region strings are a combination of the parent country ISO code and the name of the region. All regions are contained within a single country. Region names that contain spaces are concatenations of the first letter of each word.
 
 The region strings are of the format: "XX-R-YYY"
 
-where XX is the country ISO code, YYY is the region name.
+where XX is the country ISO code, YYY is the region name or abbreviation.
 
 **State**
 
-State strings are a combination of the parent country ISO code and the name of the state. All state are contained within a single country. State names that contain spaces are concatenated to one word.
+State strings are a combination of the parent country ISO code and the name of the state. All state are contained within a single country. State names that contain spaces are concatenations of the first letter of each word.
 
 The state strings are of the format: "XX-S-YYY"
 
-where XX is the country ISO code, YYY is the state name.
+where XX is the country ISO code, YYY is the state name or abbreviation.
 
 **Market**
 
