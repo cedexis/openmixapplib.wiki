@@ -123,6 +123,8 @@ The region strings are of the format: "XX-R-YYY"
 
 where XX is the country ISO code, YYY is the region name or abbreviation.
 
+The code for a region can be retrieved through the regions API. You can find more information on using the API and access regions API in the [Cedexis Portal](https://portal.cedexis.com/ui/api/swagger/reporting).
+
 **State**
 
 State strings are a combination of the parent country ISO code and the name of the state. All state are contained within a single country. State names that contain spaces are concatenations of the first letter of each word.
@@ -130,6 +132,8 @@ State strings are a combination of the parent country ISO code and the name of t
 The state strings are of the format: "XX-S-YYY"
 
 where XX is the country ISO code, YYY is the state name or abbreviation.
+
+The code for a state can be retrieved through the states API. You can find more information on using the API and access states API in the [Cedexis Portal](https://portal.cedexis.com/ui/api/swagger/reporting).
 
 **Market**
 
