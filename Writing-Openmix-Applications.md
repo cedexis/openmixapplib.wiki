@@ -108,7 +108,7 @@ response option.
 In the event that no provider is selected, Openmix will deliver the
 "fallback" CNAME that is configured when you upload or update the
 application in the Cedexis portal. For more information on fallbacks, see
-[["Fallbacks" in the overview|Your-First-Openmix-Application#wiki-Fallbacks]].
+[["Fallbacks" in the overview|Your-First-Openmix-Application#fallbacks]].
 
 To ensure the most effective results and proper reporting, every execution
 path within the application object's `onRequest` method should result in the
