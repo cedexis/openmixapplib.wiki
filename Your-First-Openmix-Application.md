@@ -451,10 +451,10 @@ The Fallback CNAME is a default response that can be returned for a few reasons:
 * Your application causes an error of some kind. If this is the case you are
   likely to see many many fallback responses.
  
-Seeing a small number of fallback responses occasionally is fine. However, a
+Seeing a small number of fallback responses generally expected. However, a
 large number of fallbacks happening frequently means something isn't right
-and you should dig into it, likely by contacting [Cedexis
-Support](http://www.cedexis.com/support/).
+and you should dig into it.  Please contact [Cedexis
+Support](http://www.cedexis.com/support/) if you need any help.
 
 Every Openmix application has an associated fallback CNAME, which is specified
 when uploading or updating it in the Portal. Every application should be
@@ -462,6 +462,16 @@ programmed such that all execution paths result in some kind of provider
 selection. Applications should have a default provider that is specified if no
 other code path sets a provider CNAME.
 
+### Including the hostname prefix in the fallback CNAME
+
+Openmix applications can utilize the hostname prefix included on the DNS
+request to perform additional logic.  The hostname prefix can also be used
+to populate a CNAME template that includes a _${hostname}_ placeholder at
+runtime, including the fallback CNAME.
+
+For example, suppose the fallback CNAME is set to "${hostname}.foo.com", and a DNS request is
+made for prefix.2-01-29a4-002d.cdx.cedexis.net.  If the app responds with fallback,
+the answer will be "prefix.foo.com".
 
 ## Going Further
 
