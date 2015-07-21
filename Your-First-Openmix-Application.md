@@ -165,7 +165,7 @@ network, keyed by provider alias.  It might look something like this
 }
 ```
 
-The first thing the application does with the round-trip time probe values is filter out any providers that don't have an RTT value and filter out any providers returned from the `getProbe` call that we don't have specified in our `providers` array. This defensive programming allows us to add or remove providers from the application or Openmix configuration without unwanted side-effects. If a provider is selected that is not configured in the application, it may trigger a [Fallback](#Fallbacks).
+The first thing the application does with the round-trip time probe values is filter out any providers that don't have an RTT value and filter out any providers returned from the `getProbe` call that we don't have specified in our `providers` array. This defensive programming allows us to add or remove providers from the application or Openmix configuration without unwanted side-effects. If a provider is selected that is not configured in the application, it may trigger a [Fallback](#fallbacks).
 
 ```javascript
 candidates = join_objects(candidates, request.getProbe('http_rtt'), 'http_rtt');
@@ -438,7 +438,7 @@ Similarly, the reason code is set with `setReasonCode` function and accessed by 
 ```
 
 
-## <a id="Fallbacks" /> Fallbacks
+## Fallbacks
 
 The Fallback CNAME is a default response that can be returned for a few reasons:
  
