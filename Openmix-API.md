@@ -344,7 +344,7 @@ The object returned from request.getProbe() contains the probe value for each pr
 
 ## Fusion
 
-Fusion data is retrieved for the Openmix application with the request.getData() function called with 'fusion' as the parameter. The data is retrieved as a JSON object which can be parsed by the application.
+Fusion data is retrieved for the Openmix application with the `request.getData()` function called with 'fusion' as the parameter. The format of the data returned by `getData()` is specific to the data feed setup in Fusion. The data could include CDN usage for the current month, APM monitoring data or custom data to be used in specialized routing applications.
 
 ### Retrieving Data
 
@@ -352,8 +352,70 @@ Fusion data is retrieved for the Openmix application with the request.getData() 
 function onRequest(request, response) {
     ...
     var fusion = request.getData('fusion');
+    ...
+}
+```
 
-    // fusion = {
+### Data Format
+
+The format of the data returned by `getData()` depends on the data feed setup in Fusion. For example, It could be a JSON object from an APM product or a custom format defined by the user. 
+
+Here is an example of APM data:
+```javascript
+fusion = {
+    "fusion_cpu": {
+        "unit": "%",
+        "value": 2.92
+    },
+    "fusion_memory": {
+        "unit": "%",
+        "value": 95.1
+    },
+    "fusion_health": {
+        "unit": "(0-5)",
+        "value": "0"
+    },
+    "fusion_disk_io": {
+        "unit": "%",
+        "value": 0.03
+    },
+    "fusion_fullest_disk": {
+        "unit": "%",
+        "value": 28.9
+    },
+    "fusion_cpu_stolen": {
+        "unit": "%",
+        "value": 0.08
+    }
+}  
+```
+
+or CDN usage data:
+```javascript
+fusion = {
+    "usage": {
+        "unit": "GB",
+        "value": "19563.67"
+    },
+    "bandwidth": {
+        "unit": "Mbps",
+        "value": "594.37"
+    }
+}
+```
+
+## Sonar
+
+Sonar is an availability check which can be enabled in the provider configuration. Once enabled, Sonar data is retrieved for the Openmix application through Fusion with the `request.getData()` function called with 'fusion' as the parameter. The data is retrieved as a JSON object which can be parsed by the application.
+
+### Retrieving Data
+
+```javascript
+function onRequest(request, response) {
+    ...
+    var sonar = request.getData('fusion');
+
+    // sonar = {
     //     'provider_1': 
     //         'health_score': {
     //             'unit': "0-5",
@@ -379,35 +441,4 @@ The Fusion feed can be of any JSON format as dictated by the Fusion recipe. Howe
     }, 
     ...
 }  
-```
-
-## Sonar
-
-Sonar is an availability check which can be enabled in the provider configuration. Once enabled, Sonar data is retrieved for the Openmix application with the request.getData() function called with 'sonar' as the parameter. The data is retrieved as a JSON object which can be parsed by the application.
-
-### Retrieving Data
-
-```javascript
-function onRequest(request, response) {
-    ...
-    var sonar = request.getData('sonar');
-
-    // sonar = {
-    //     "provider_1": "1.00000",
-    //     "provider_2": "0.92111",
-    //     "provider_3": "0.00000"
-    // }  
-}
-```
-
-### Data Format
-
-The data object includes a value for each provider configured to have Sonar checks. The value for each provider is a string between 0 and 1 that can be converted to a Decimal for use in application code. A value of "1" means the provider is fully available and "0" means that the provider is not reachable. If an application uses a provider that is not configured to use Sonar, it will not be included in the object returned by the getData() call.  
-
-```javascript
-{
-    "provider_1": "1.00000", // fully available
-    "provider_2": "0.92111", // not so available
-    "provider_3": "0.00000"  // not available at all
-}
 ```
