@@ -434,7 +434,7 @@ The Fusion feed can be of any JSON format as dictated by the Fusion recipe. Howe
 ```javascript
 {
     'provider_name':
-        'health_score": {
+        'health_score': {
             'unit': "0-5",
             'value': 5
         }
