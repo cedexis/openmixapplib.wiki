@@ -33,7 +33,7 @@ The API can be tested with a tool such as [libcurl](http://curl.haxx.se/libcurl/
 
 ## Response Format
 
-The reponse format is a JSON object that can be parsed by the caller. It contains two properties: the `providers` array and the `debug` object.
+The response format is a JSON object that can be parsed by the caller. It contains two properties: the `providers` array and the `debug` object.
 
     {
       "providers" : [
@@ -87,11 +87,11 @@ For more information about the geo values and other properties, please refer to 
 
 ## Optional Parameters
 
-The HTTP endpoint has extended features over and above that of its DNS counterpart. These features provide greater visibilty into the application response and to send additional data to the Openmix applications.
+The HTTP endpoint has extended features over and above that of its DNS counterpart. These features provide greater visibility into the application response and to send additional data to the Openmix applications.
 
 ### IP Override
 
-By default, the HTTP API uses the IP of the requesting client (i.e. the client that makes the TCP connection to the Openmix server) to geolocate the request and make optimization decisions. The customer can override this behavior by appending an `ip` parameter to the querystring. By specifying an IP address, it will be used as the client IP and the server will issue a response as though it received a request from the end-user at this IP.
+By default, the HTTP API uses the IP of the requesting client (i.e. the client that makes the TCP connection to the Openmix server) to geo-locate the request and make optimization decisions. The customer can override this behavior by appending an `ip` parameter to the query string. By specifying an IP address, it will be used as the client IP and the server will issue a response as though it received a request from the end-user at this IP.
 
 | Name | Example | 
 |:-----|:--------|
@@ -146,7 +146,7 @@ Example:
 
 ### Custom Parameters
 
-In additon to the standard parameters, callers can pass in custom parameters via the query string that will be available to the Openmix applications. Data from the query parameters can be read in the application and custom behavior taken from the values. 
+In addition to the standard parameters, callers can pass in custom parameters via the query string that will be available to the Openmix applications. Data from the query parameters can be read in the application and custom behavior taken from the values. 
 
 Usage:
 
@@ -157,7 +157,7 @@ Usage:
 
 Custom data can also be passed to the Openmix application via the request headers. 
 
-Headers can be read in the applicationi and action taken for the request via the JavaScript code. 
+Headers can be read in the application and action taken for the request via the JavaScript code. 
 
 Usage:
 
