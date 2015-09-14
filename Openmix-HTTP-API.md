@@ -1,0 +1,165 @@
+# Openmix HTTP API
+
+## Overview
+
+Openmix intelligence is available via DNS and HTTP. The following is a description of how to call the Openmix HTTP API to retrieve optimize decisions.
+
+
+## Request Format
+
+Requests to the Openmix API can be made with a REST call:
+
+    http://hopx.cedexis.com/zones/<zone_id>/customers/<customer_id>/apps/<application_id>/decision
+
+This will run the Openmix application and return a decision. The response is a JSON payload that contains a list of providers in ranked order.
+
+The API can be tested with a tool such as [libcurl](http://curl.haxx.se/libcurl/). For example:
+
+    curl -v http://hopx.cedexis.com/zones/1/customers/0/apps/1/decision
+    < HTTP/1.1 200 OK
+    < Content-Type: application/json
+    < Date: Mon, 22 Apr 2015 20:25:24 GMT
+    < Connection: keep-alive
+    < Content-Length: 130
+    < 
+    {
+      "providers" : [
+        { "cdn1" : "cdn1.cdn1.net" },
+        { "cloud2" : "cloud.cloud.com” },
+        { "cdn2" : "cdn2.anothercdn.net" }
+      ]
+    }
+
+
+## Response Format
+
+The reponse format is a JSON object that can be parsed by the caller. It contains two properties: the `providers` array and the `debug` object.
+
+    {
+      "providers" : [
+        { "cdn1" : "cdn1.cdn1.net" },
+        { "cloud2" : "cloud.cloud.com” },
+        { "cdn2" : "cdn2.anothercdn.net" }
+      ], 
+      "debug" : {
+        "region" : "IE-R-LEINSTER",
+        "country" : "IE",
+        "market" : "EU",
+        "caller_asn" : 16509,
+        "caller_ip_address" : "54.123.222.225",
+        "client_ip_address" : "54.123.222.225",
+        "duration" : 0,
+        "context_string" : "cdn1-http_rtt-mcra-48;cdn1-avail-mcra-94;cdn1-http_kbps-mcra-5014;cdn2-http_rtt-mcra-45;cdn2-avail-mcra-100;cdn2-http_kbps-mcra-41737;cloud-avail-m-100;cloud-http_rtt-m-41;cloud-avail-m-100;cloud-http_kbps-m-3748;",
+        "state" : "IE-S-DUBLIN",
+        "reason_code" : "A"
+      }
+    }
+
+
+### Providers
+
+The `providers` array contains a ranked list of the providers that can be used from the client. Each object in the array contains the following information:
+
+| Name | Description |
+|:-----|:------------|
+| Platform Alias | The alias that was set for the platform when it was configured |
+| Hostname | The hostname or url that should be used to locate the content |
+
+### Debug Information
+
+Information about the request can be optionally returned to the client in the `debug` property. The debug object contains the following properties:
+
+| Name | Description |
+|:-----|:------------
+| market | The geographic market for the IP used in the decision, most closely resembles continent | 
+| country | The country for the IP used in the decision. | 
+| region | The sub-country region for the IP used in the decision |
+| state |  The state for the IP used in the decision |
+| caller_asn | The ASN number for the IP used in the decision |
+| caller_ip | The IP of the client making the API call |
+| client_ip | The IP used to make the decision, if the caller IP override is used |
+| duration | The amount of time in milliseconds that it took to process the request | 
+| context_string | Radar scores for the platforms used in the application |
+| reason_code | Application defined code denoting the type of decision made | 
+
+For more information about the geo values and other properties, please refer to the [[Openmix API|Openmix-API]].
+
+
+## Optional Parameters
+
+The HTTP endpoint has extended features over and above that of its DNS counterpart. These features provide greater visibilty into the application response and to send additional data to the Openmix applications.
+
+### IP Override
+
+By default, the HTTP API uses the IP of the requesting client (i.e. the client that makes the TCP connection to the Openmix server) to geolocate the request and make optimization decisions. The customer can override this behavior by appending an `ip` parameter to the querystring. By specifying an IP address, it will be used as the client IP and the server will issue a response as though it received a request from the end-user at this IP.
+
+| Name | Example | 
+|:-----|:--------|
+| ip | ip=123.234.123.234 | 
+
+
+Usage:
+
+    curl -v http://hopx.cedexis.com/zones/1/customers/0/apps/1/decision?ip=8.8.8.8
+
+
+### Debug
+
+An additional parameter that can help with debugging is to add the `debug` query-string parameter. By applying this additional parameter the service will provide additional information on the client as well as information on the why the decision was made. For example:
+
+| Name | Example | 
+|:-----|:--------|
+| debug | debug | 
+
+Usage:
+
+    curl -v http://hopx.cedexis.com/zones/1/customers/0/apps/1/decision?debug
+
+Example:
+
+    curl http://hopx.cedexis.com/zones/1/customers/0/apps/1/decision?debug 
+    < HTTP/1.1 200 OK
+    < Content-Type: application/json
+    < Date: Wed, 9 Sep 2015 20:25:24 GMT
+    < Connection: keep-alive
+    < Content-Length: 658
+    <
+    { 
+      "providers" : [
+        { "cdn1" : "cdn1.cdn1.net" },
+        { "cloud2" : "cloud.cloud.com” },
+        { "cdn2" : "cdn2.anothercdn.net" }
+      ],
+      "debug" : {
+        "region" : "IE-R-LEINSTER",
+        "country" : "IE",
+        "market" : "EU",
+        "caller_asn" : 16509,
+        "caller_ip_address" : "54.123.222.225",
+        "client_ip_address" : "54.123.222.225",
+        "duration" : 0,
+        "context_string" : "cdn1-http_rtt-mcra-48;cdn1-avail-mcra-94;cdn1-http_kbps-mcra-5014;cdn2-http_rtt-mcra-45;cdn2-avail-mcra-100;cdn2-http_kbps-mcra-41737;cloud-avail-m-100;cloud-http_rtt-m-41;cloud-avail-m-100;cloud-http_kbps-m-3748;",
+        "state" : "IE-S-DUBLIN",
+        "reason_code" : "A"
+      }
+    }
+
+### Custom Parameters
+
+In additon to the standard parameters, callers can pass in custom parameters via the query string that will be available to the Openmix applications. Data from the query parameters can be read in the application and custom behavior taken from the values. 
+
+Usage:
+
+    curl -v http://hopx.cedexis.com/zones/1/customers/0/apps/1/decision?custom_param=/path/to/my/file
+
+
+### Custom Headers
+
+Custom data can also be passed to the Openmix application via the request headers. 
+
+Headers can be read in the applicationi and action taken for the request via the JavaScript code. 
+
+Usage:
+
+    curl -v -H "X-Custom: value" http://hopx.cedexis.com/zones/1/customers/0/apps/1/decision
+

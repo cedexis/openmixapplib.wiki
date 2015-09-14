@@ -1,4 +1,4 @@
-# Openmix API for JavaScript
+# Openmix JavaScript Application API
 
 
 ## Application 
