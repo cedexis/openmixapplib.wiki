@@ -193,6 +193,24 @@ function onRequest(request, response) {
 } 
 ``` 
 
+**query_type()**
+
+Returns a string that indicates the type of record request being processed in the application. 
+
+| Value | Description | 
+|-------|-------------|
+| A | IPv4 address record |
+| AAAA | IPv6 address record | 
+| CNAME | Canonical name record |
+
+```javascript
+function onRequest(request, response) {
+    ...
+    var type = request.query_type();
+
+    // type = "A"
+}
+```
 
 ## Response
 
