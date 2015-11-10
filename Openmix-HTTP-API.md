@@ -20,13 +20,22 @@ The API can be tested with a tool such as [libcurl](http://curl.haxx.se/libcurl/
     < Content-Type: application/json
     < Date: Mon, 22 Apr 2015 20:25:24 GMT
     < Connection: keep-alive
-    < Content-Length: 130
+    < Content-Length: 177
     < 
     {
       "providers" : [
-        { "cdn1" : "cdn1.cdn1.net" },
-        { "cloud2" : "cloud.cloud.com” },
-        { "cdn2" : "cdn2.anothercdn.net" }
+        {
+          "provider" : "cdn1",
+          "host" : "cdn1.cdn1.net"
+        },
+        {
+          "provider" : "cloud2",
+          "host" : "cloud.cloud.com"
+        },
+        {
+          "provider" : "cdn2",
+          "host" : "cdn2.anothercdn.net"
+        }
       ]
     }
 
@@ -37,9 +46,18 @@ The response format is a JSON object that can be parsed by the caller. It contai
 
     {
       "providers" : [
-        { "cdn1" : "cdn1.cdn1.net" },
-        { "cloud2" : "cloud.cloud.com” },
-        { "cdn2" : "cdn2.anothercdn.net" }
+        {
+          "provider" : "cdn1",
+          "host" : "cdn1.cdn1.net"
+        },
+        {
+          "provider" : "cloud2",
+          "host" : "cloud.cloud.com"
+        },
+        {
+          "provider" : "cdn2",
+          "host" : "cdn2.anothercdn.net"
+        }
       ], 
       "debug" : {
         "region" : "IE-R-LEINSTER",
@@ -62,8 +80,8 @@ The `providers` array contains a ranked list of the providers that can be used f
 
 | Name | Description |
 |:-----|:------------|
-| Platform Alias | The alias that was set for the platform when it was configured |
-| Hostname | The hostname or url that should be used to locate the content |
+| provider | The alias that was set for the platform when it was configured |
+| host | The hostname or url that should be used to locate the content |
 
 ### Debug Information
 
@@ -122,13 +140,22 @@ Example:
     < Content-Type: application/json
     < Date: Wed, 9 Sep 2015 20:25:24 GMT
     < Connection: keep-alive
-    < Content-Length: 658
+    < Content-Length: 768
     <
     { 
       "providers" : [
-        { "cdn1" : "cdn1.cdn1.net" },
-        { "cloud2" : "cloud.cloud.com” },
-        { "cdn2" : "cdn2.anothercdn.net" }
+        {
+          "provider" : "cdn1",
+          "host" : "cdn1.cdn1.net"
+        },
+        {
+          "provider" : "cloud2",
+          "host" : "cloud.cloud.com"
+        },
+        {
+          "provider" : "cdn2",
+          "host" : "cdn2.anothercdn.net"
+        }
       ],
       "debug" : {
         "region" : "IE-R-LEINSTER",
