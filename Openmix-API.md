@@ -75,8 +75,24 @@ Makes the probe data for the specified provider available to the Openmix applica
 
 Providers can be used without being declared in an Openmix application. However the decisions for the provider will not be aggregated in the reporting. 
 
-    config.requireProvider('provider_alias');
 
+```javascript
+config.requireProvider('provider_alias');
+```
+
+**enableCors(hosts)** - **(HTTP)**
+
+* **hosts** - *(string)* - Hosts that should be allowed to access the application via [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Access_control_CORS). 
+
+The hosts are specified in a comma separated list, including protocol, or wildcard ('*') for all source hosts to be able to access the application endpoint. 
+
+```javascript
+config.enableCors('http://www.mydomain.com');
+```
+or
+```javascript
+config.enableCors('*');
+```
 
 ## Request
 
@@ -193,7 +209,27 @@ function onRequest(request, response) {
 } 
 ``` 
 
-**query_type()**
+**getHeader(header_name)** - **(HTTP)**
+
+* **header_name** - *(string)* - Name of HTTP header value to retrieve
+
+Returns a string containing the specified header value from the HTTP request. If the header value does not exist null is returned.
+
+```javascript
+var sample_header = request.getHeader('X-Sample-Header');
+```
+
+**getQueryString(query_name)** - **(HTTP)**
+
+* **query_name** - *(string)* - Name of HTTP query string value to retrieve.
+
+Returns a string containing the specfied query string value from the HTTP URL. If the query name does not exist, null is returned.
+
+```javascript
+var sample_string = request.getQueryString('sample');
+```
+
+**query_type()** - **(DNS)**
 
 Returns a string that indicates the type of record request being processed in the application. 
 
@@ -219,7 +255,7 @@ The Response object is used to specify the DNS decision.
 
 ### Functions
 
-**addCName(cname)**
+**addCName(cname)** - **(DNS)**
 
 Adds the specified CNAME to the DNS response 
 
@@ -235,7 +271,7 @@ function onRequest(request, response) {
 }
 ```
 
-**addARecord(ip_address)**
+**addARecord(ip_address)** - **(DNS)**
 
 Adds the specified A record to the DNS response
 
@@ -253,7 +289,25 @@ function onRequest(request, response) {
 }
 ```
 
-**respond(provider_name, ip_or_host)**
+**addProviderHost(provider_name, ip_or_hostname)** - **(HTTP)**
+
+Adds the provider name and specified host, IP or URL to the HTTP response.
+
+```javascript
+function onRequest(request, response) {
+    // Specify the provider alias and CNAME
+    response.addProviderHost('edgecast', 'http://www.example.edgecastcdn.net');
+
+    // or
+
+    // Specify an IP address
+    response.addProviderHost('origin', '1.2.3.4');
+ 
+    ...
+}
+```
+
+**respond(provider_name, ip_or_host)** - **(DNS)**
 
 Sets the A/CNAME record for the response as well as the associated provider name used for logging purposes. IP Addresses should be in the form of 'a.b.c.d' where a, b, c, d are between 0 and 255 inclusive.
 
@@ -268,6 +322,20 @@ function onRequest(request, response) {
     // Specify an A record by using an IP address
     response.respond('origin', '1.2.3.4');
  
+    ...
+}
+```
+
+**setHeader(header_name, header_value)** - **(HTTP)**
+
+Adds the specified HTTP header value to the response.
+
+```javascript
+function onRequest(request, response) {
+    ...
+
+    response.setHeader('X-Sample-Header', 'sample');
+
     ...
 }
 ```
@@ -300,7 +368,7 @@ function onRequest(request, response) {
 }
 ```
 
-**setTTL(dns_expiry)**
+**setTTL(dns_expiry)** - **(DNS)**
 
 Sets the expiry in seconds of the DNS response and overrides the default application TTL. 
 
