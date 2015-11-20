@@ -368,6 +368,21 @@ function onRequest(request, response) {
 }
 ```
 
+**setStatus(http_status_code)** - **(HTTP)**
+
+Sets the HTTP status code for the response. The status will default to 200 OK if no value is specified by the application and the application is processed correctly. 
+
+```javascript
+function onRequest(request, response) {
+    ...
+
+    // Set the status code, if not 200
+    response.setStatus('403');
+
+    ...
+}
+```
+
 **setTTL(dns_expiry)** - **(DNS)**
 
 Sets the expiry in seconds of the DNS response and overrides the default application TTL. 
