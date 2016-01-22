@@ -115,6 +115,7 @@ The Request object provides information about the current DNS request.
 | resolver_state | String | A string representing the state or province of the DNS resolver from which the request originated. |
 | resolver_ip_address | String | The IP address of the DNS resolver from which the request originated. |
 | hostname_prefix | String | Any dotted portion of the domain name preceding the application id. <br><br>For example, if the DNS request is made for prefix.2-01-29a4-002d.cdx.cedexis.net, then request.hostname_prefix will be set to "prefix" | 
+| query_type | String | Returns a string that indicates the type of record request being processed in the application. See below for possible values. |
 
 **Country**
 
@@ -163,6 +164,26 @@ Market codes are two upper case characters. The following market values are avai
 | AS   | Asia          |
 | AF   | Africa        |
 | SA   | South America |
+
+**Query Type** - **(DNS)**
+
+Returns a string that indicates the type of record request being processed in the application. 
+
+| Value | Description | 
+|-------|-------------|
+| A | IPv4 address record |
+| AAAA | IPv6 address record | 
+| CNAME | Canonical name record |
+
+```javascript
+function onRequest(request, response) {
+    ...
+    var type = request.query_type();
+
+    // type = "A"
+}
+```
+
 
 ### Functions
 
@@ -229,24 +250,6 @@ Returns a string containing the specfied query string value from the HTTP URL. I
 var sample_string = request.getQueryString('sample');
 ```
 
-**query_type()** - **(DNS)**
-
-Returns a string that indicates the type of record request being processed in the application. 
-
-| Value | Description | 
-|-------|-------------|
-| A | IPv4 address record |
-| AAAA | IPv6 address record | 
-| CNAME | Canonical name record |
-
-```javascript
-function onRequest(request, response) {
-    ...
-    var type = request.query_type();
-
-    // type = "A"
-}
-```
 
 ## Response
 
