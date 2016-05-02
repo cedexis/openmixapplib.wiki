@@ -100,7 +100,7 @@ The Request object provides information about the current DNS request.
 
 ### Properties
 
-| Name | Type | Description | Access Type |
+| Name | Type | Description | Method Type |
 |:-----|:-----|-------------|-------------|
 | asn | Integer | The Autonomous System Number for the network from which the request originated. If the request uses edns-client-subnet (ECS), this value will be based on the client IP subnet otherwise it will be based on DNS resolver for the request. | DNS/HTTP |
 | market | String | A two-letter code identifying the geographic continent from where the request originated. If the request uses edns-client-subnet (ECS), this value will be based on the client IP subnet otherwise it will be based on DNS resolver for the request. | DNS/HTTP |
@@ -244,7 +244,7 @@ var sample_header = request.getHeader('X-Sample-Header');
 
 * **query_name** - *(string)* - Name of HTTP query string value to retrieve.
 
-Returns a string containing the specfied query string value from the HTTP URL. If the query name does not exist, null is returned.
+Returns a string containing the specified query string value from the HTTP URL. If the query name does not exist, null is returned.
 
 ```javascript
 var sample_string = request.getQueryString('sample');
@@ -276,7 +276,8 @@ function onRequest(request, response) {
 
 **addARecord(ip_address)** - **(DNS)**
 
-Adds the specified A record to the DNS response
+Adds the specified A record to the DNS response. **addARecord** can be called up to 8 times with different A Records specified to create the desired response. 
+
 
 ```javascript
 function onRequest(request, response) {
@@ -294,11 +295,11 @@ function onRequest(request, response) {
 
 **addProviderHost(provider_name, ip_or_hostname)** - **(HTTP)**
 
-Adds the provider name and specified host, IP or URL to the HTTP response.
+Adds the provider name and specified host, IP or URL, to the HTTP response. **addProviderHost** can be called multiple times with a different provider and host specified to create the desired response. 
 
 ```javascript
 function onRequest(request, response) {
-    // Specify the provider alias and CNAME
+    // Specify the provider alias and hostname
     response.addProviderHost('edgecast', 'http://www.example.edgecastcdn.net');
 
     // or
@@ -307,6 +308,39 @@ function onRequest(request, response) {
     response.addProviderHost('origin', '1.2.3.4');
  
     ...
+}
+```
+
+**addProviderHost(provider_name, ip_or_hostname, custom_data)** - **(HTTP)**
+
+Adds the provider name and specified host, IP or URL, and custom data to the HTTP response. **addProviderHost** can be called multiple times with a different provider, host and custom data specified to create the desired response. Custom data will be included in the provider response in the **custom** object.
+
+```javascript
+function onRequest(request, response) {
+    var custom = {
+        'custom_key1': 'custom_val1',
+        'custom_key2': 'custom_val2'
+    };
+
+    // Specify the provider alias, hostname and custom data
+    response.addProviderHost('edgecast', 'http://www.example.edgecastcdn.net', custom);
+ 
+    ...
+}
+```
+
+The response generated will be:
+```javascript
+{
+    'providers': [
+    {
+        'custom': {
+            'custom_key1': 'custom_val1',
+            'custom_key2': 'custom_val2'
+        },
+        'host': 'http://www.example.edgecastcdn.net',
+        'provider': 'edgecast'
+    }]
 }
 ```
 
