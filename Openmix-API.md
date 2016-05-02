@@ -100,22 +100,22 @@ The Request object provides information about the current DNS request.
 
 ### Properties
 
-| Name | Type | Description |
-|:-----|:-----|-------------|
-| market | String | A two-letter code identifying the geographic continent from where the request originated. If the request uses edns-client-subnet (ECS), this value will be based on the client IP subnet otherwise it will be based on DNS resolver for the request. |
-| asn | Integer | The Autonomous System Number for the network from which the request originated. If the request uses edns-client-subnet (ECS), this value will be based on the client IP subnet otherwise it will be based on DNS resolver for the request. |
-| country | String | The ISO code representing the country of the DNS resolver from which the request originated. If the request uses edns-client-subnet (ECS), this value will be based on the client IP subnet otherwise it will be based on DNS resolver for the request. |
-| region | String | A string representing the sub-country region from which the request originated. If the request uses edns-client-subnet (ECS), this value will be based on the client IP subnet otherwise it will be based on DNS resolver for the request. |
-| state | String | A string representing the state or province from which the request originated. If the request uses edns-client-subnet (ECS), this value will be based on the client IP subnet otherwise it will be based on DNS resolver for the request. |
-| ip_address | String | The IP address of the DNS resolver from which the request originated. If the request uses edns-client-subnet (ECS), this value will be the client IP subnet otherwise it will be the IP of the DNS resolver for the request. |
-| resolver_asn | Integer | The Autonomous System Number for the network of the DNS resolver from which the request originated. |
-| resolver_market | String | A two-letter code identifying the geographic continent of the DNS resolver from which the request originated.|
-| resolver_country | String | The ISO code representing the country of the DNS resolver from which the request originated. |
-| resolver_region | String | A string representing the sub-country region of the DNS resolver from which the request originated. |
-| resolver_state | String | A string representing the state or province of the DNS resolver from which the request originated. |
-| resolver_ip_address | String | The IP address of the DNS resolver from which the request originated. |
-| hostname_prefix | String | Any dotted portion of the domain name preceding the application id. <br><br>For example, if the DNS request is made for prefix.2-01-29a4-002d.cdx.cedexis.net, then request.hostname_prefix will be set to "prefix" | 
-| query_type | String | Returns a string that indicates the type of record request being processed in the application. See below for possible values. |
+| Name | Type | Description | Access Type |
+|:-----|:-----|-------------|-------------|
+| asn | Integer | The Autonomous System Number for the network from which the request originated. If the request uses edns-client-subnet (ECS), this value will be based on the client IP subnet otherwise it will be based on DNS resolver for the request. | DNS/HTTP |
+| market | String | A two-letter code identifying the geographic continent from where the request originated. If the request uses edns-client-subnet (ECS), this value will be based on the client IP subnet otherwise it will be based on DNS resolver for the request. | DNS/HTTP |
+| country | String | The ISO code representing the country of the DNS resolver from which the request originated. If the request uses edns-client-subnet (ECS), this value will be based on the client IP subnet otherwise it will be based on DNS resolver for the request. | DNS/HTTP |
+| region | String | A string representing the sub-country region from which the request originated. If the request uses edns-client-subnet (ECS), this value will be based on the client IP subnet otherwise it will be based on DNS resolver for the request. | DNS/HTTP |
+| state | String | A string representing the state or province from which the request originated. If the request uses edns-client-subnet (ECS), this value will be based on the client IP subnet otherwise it will be based on DNS resolver for the request. | DNS/HTTP |
+| ip_address | String | The IP address of the DNS resolver from which the request originated. If the request uses edns-client-subnet (ECS), this value will be the client IP subnet otherwise it will be the IP of the DNS resolver for the request. | DNS/HTTP |
+| resolver_asn | Integer | The Autonomous System Number for the network of the DNS resolver from which the request originated. | DNS |
+| resolver_market | String | A two-letter code identifying the geographic continent of the DNS resolver from which the request originated. | DNS |
+| resolver_country | String | The ISO code representing the country of the DNS resolver from which the request originated. | DNS |
+| resolver_region | String | A string representing the sub-country region of the DNS resolver from which the request originated. | DNS |
+| resolver_state | String | A string representing the state or province of the DNS resolver from which the request originated. | DNS |
+| resolver_ip_address | String | The IP address of the DNS resolver from which the request originated. | DNS |
+| hostname_prefix | String | Any dotted portion of the domain name preceding the application id. <br><br>For example, if the DNS request is made for prefix.2-01-29a4-002d.cdx.cedexis.net, then request.hostname_prefix will be set to "prefix" | DNS |
+| query_type | String | Returns a string that indicates the type of record request being processed in the application. See below for possible values. | DNS |
 
 **Country**
 
@@ -260,7 +260,7 @@ The Response object is used to specify the DNS decision.
 
 **addCName(cname)** - **(DNS)**
 
-Adds the specified CNAME to the DNS response 
+Adds the specified CNAME to the DNS response.
 
 ```javascript
 function onRequest(request, response) {
