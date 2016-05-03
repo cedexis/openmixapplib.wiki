@@ -73,6 +73,34 @@ The response format is a JSON object that can be parsed by the caller. It contai
       }
     }
 
+The request format is extensible to allow additional data to be returned along with each provider. If the Openmix application specifies custom data it will be included as a `custom` object containing key value pairs.
+
+    {
+      "providers" : [
+        {
+          "custom" " {
+            "key1" : "value1"
+          },
+          "provider" : "cdn1",
+          "host" : "cdn1.cdn1.net"
+        },
+        {
+          "custom" " {
+            "key1" : "value2"
+          },
+          "provider" : "cloud2",
+          "host" : "cloud.cloud.com"
+        },
+        {
+          "custom" " {
+            "key1" : "value3"
+          },
+          "provider" : "cdn2",
+          "host" : "cdn2.anothercdn.net"
+        }
+      ]
+    }
+
 
 ### Providers
 
