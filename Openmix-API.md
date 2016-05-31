@@ -363,6 +363,19 @@ function onRequest(request, response) {
 }
 ```
 
+**respondEmpty()** - **(DNS)**
+
+Sets the A/CNAME record response to an empty value.
+
+
+```javascript
+function onRequest(request, response) {
+    // Specify an empty response
+    response.respondEmpty();
+    ...
+}
+```
+
 **setHeader(header_name, header_value)** - **(HTTP)**
 
 Adds the specified HTTP header value to the response.
