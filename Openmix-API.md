@@ -207,26 +207,29 @@ function onRequest(request, response) {
 
 **getData(feed_name)**
 
-* **feed_name** - *(string)* - Name of provider feed to retrieve.
+* **feed_name** - *(string)* - Name of feed to retrieve.
 
-Returns an object that includes the data for the specified provider. 
+Returns an object that includes the data for the specified feed. 
 
 | Value | Description | 
 |-------|-------------|
 | fusion | Data from a Fusion feed configured for the application |
-| sonar | Availability status from configured Sonar checks | 
 
 Note: All of the values in the returned object are strings and should be converted to a number if math operators are used. 
 
 ```javascript
 function onRequest(request, response) {
     ...
-    var sonar = request.getData('sonar');
+    var fusion = request.getData('fusion');
 
-    // sonar = {
-    //    'maxcdn': '1.000000', 
-    //    'cloudfront': '0.999999'
-    // }  
+    // fusion = {
+    //     'provider_1': 
+    //         'health_score': {
+    //             'unit': "0-5",
+    //             'value': 5
+    //         }, 
+    //     ...
+    //     }  
 } 
 ``` 
 
