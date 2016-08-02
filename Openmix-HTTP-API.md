@@ -137,12 +137,11 @@ The HTTP endpoint has extended features over and above that of its DNS counterpa
 
 ### IP Override
 
-By default, the HTTP API uses the IP of the requesting client (i.e. the client that makes the TCP connection to the Openmix server) to geo-locate the request and make optimization decisions. The customer can override this behavior by appending an `ip` parameter to the query string. By specifying an IP address, it will be used as the client IP and the server will issue a response as though it received a request from the end-user at this IP.
+By default, the HTTP API uses the IP of the requesting client (i.e. the client that makes the TCP connection to the Openmix server) to geo-locate the request and make optimization decisions. The customer can override this behavior by appending an `ip` parameter to the query string. By specifying an IP address, it will be used as the client IP and the server will issue a response as though it received a request from the end-user at this IP. An IPv4 or IPv6 address can be specified.
 
 | Name | Example | 
 |:-----|:--------|
-| ip | ip=123.234.123.234 | 
-
+| ip | ip=123.234.123.234 or ip=2001:db8:85a3:8d3:1319:8a2e:370:7348| 
 
 Usage:
 
