@@ -279,21 +279,19 @@ function onRequest(request, response) {
 
 **addARecord(ip_address)** - **(DNS)**
 
-Adds the specified A record to the DNS response. **addARecord** can be called up to 8 times with different A Record values specified to create the desired response. 
+Adds the specified A record to the DNS response. **addARecord** can be called up to 8 times with different A record values specified to create the desired response. 
 
 **addAAAARecord(ipv6_address)** - **(DNS)**
 
-Adds the specified AAAA record to the DNS response. **addAAAAARecord** can be called up to 8 times with different AAAA Record values specified to create the desired response. 
+Adds the specified AAAA record to the DNS response. **addAAAARecord** can be called up to 8 times with different AAAA record values specified to create the desired response. 
 
 ```javascript
 function onRequest(request, response) {
-    // To respond with multiple A records, call response.addARecord.
+    // To respond with multiple AAAA records, call response.addAAAARecord.
     // You may call it any number of times, but a good response should
     // only include up to 8 alternatives.
-    response.addARecord('1.1.1.1');
-    response.addARecord('2.2.2.2');
-    response.addARecord('3.3.3.3');
-    response.addARecord('4.4.4.4');
+    response.addAAAARecord('2001:db8:0:0:0:0:2:1');
+    response.addAAAARecord('2001:db8:0:0:0:0:2:2');
 
     ...
 }
