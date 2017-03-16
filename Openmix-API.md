@@ -279,8 +279,11 @@ function onRequest(request, response) {
 
 **addARecord(ip_address)** - **(DNS)**
 
-Adds the specified A record to the DNS response. **addARecord** can be called up to 8 times with different A Records specified to create the desired response. 
+Adds the specified A record to the DNS response. **addARecord** can be called up to 8 times with different A Record values specified to create the desired response. 
 
+**addAAAARecord(ipv6_address)** - **(DNS)**
+
+Adds the specified AAAA record to the DNS response. **addAAAAARecord** can be called up to 8 times with different AAAA Record values specified to create the desired response. 
 
 ```javascript
 function onRequest(request, response) {
@@ -349,7 +352,7 @@ The response generated will be:
 
 **respond(provider_name, ip_or_host)** - **(DNS)**
 
-Sets the A/CNAME record for the response as well as the associated provider name used for logging purposes. IP Addresses should be in the form of 'a.b.c.d' where a, b, c, d are between 0 and 255 inclusive.
+Sets the A/AAAA/CNAME record for the response as well as the associated provider name used for logging purposes. IPv4 addresses should be in the form of 'a.b.c.d' where a, b, c, d are between 0 and 255 inclusive. IPv6 addresses should not be shortened. 
 
 
 ```javascript
