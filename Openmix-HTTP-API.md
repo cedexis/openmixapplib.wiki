@@ -113,7 +113,9 @@ The `providers` array contains a ranked list of the providers that can be used f
 
 ### Debug Information
 
-Information about the request can be optionally returned to the client in the `debug` property. The debug object contains the following properties:
+Information about the request can be optionally returned to the client in the `debug` property. **Notice:** The debug parameter should only be used in debug situation and not in production workflows.
+
+The debug object contains the following properties:
 
 | Name | Description |
 |:-----|:------------
