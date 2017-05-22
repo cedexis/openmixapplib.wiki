@@ -205,6 +205,9 @@ function onRequest(request, response) {
 }
 ```
 
+Please refer to the section "Retrieving Data" for more details on the data that can retrieved from the Radar probes.
+
+
 **getData(feed_name)**
 
 * **feed_name** - *(string)* - Name of feed to retrieve.
@@ -475,6 +478,8 @@ The following probe values are available:
 | HTTP Availability | avail | Integer |  Percentage of successful visits; returns a number from 0-100. |
 | HTTP Response Time | http_rtt | Integer |  Response time |
 | HTTP Throughput | http_kbps | Integer |  Throughput in KBPS for large objects, generally 100KB |
+| HTTP Video Response Time | video_rtt | Integer |  Response time of the delivered video chunks, if the Radar tag is configured to collect Video Playback data |
+| HTTP Video Throughput | video_kbps | Integer |  Throughput in KBPS of the delivered video chunks, if the Radar tag is configured to collect Video Playback data |
 
 
 ### Data Format
