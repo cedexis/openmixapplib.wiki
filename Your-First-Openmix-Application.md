@@ -131,7 +131,7 @@ var dataAvail = request.getProbe('avail')
 
 This function call returns an object that contains the RUM availability of each provider configured for the application. Providers with availability that falls below the availability threshold, specified in the `availability_threshold` variable on line 33, are filtered from the list of providers able for selection in the decision.
 
-The filtering of available providers is done in the `filter_candidates` function:
+The filtering of available providers is done in the `filterCandidates` function:
 
 ```javascript
 
