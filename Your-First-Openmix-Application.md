@@ -89,21 +89,24 @@ default_provider: 'foo',
 default_ttl: 90,
 ```
 
-Line 9 is an array of data objects that define the providers that are available to use in the Openmix application. In the providers array, the property name, such as 'foo', defines the name of the provider to which the application can refer. Each provider includes a 'cname' property that specifies the cname that will be used for the Openmix decision if the provider is chosen. 
+Line  is an array of data objects that define the providers that are available to use in the Openmix application. In the providers array, the property name, such as 'foo', defines the name of the provider to which the application can refer. Each provider includes a 'cname' property that specifies the cname that will be used for the Openmix decision if the provider is chosen. 
 
 The following lines define three more variables `availability_threshold`, `default_provider` and `default_ttl`. 
 `availability_threshold` is the availability below which a provider is not considered a candidate for selection. `default_provider` is the provider that will be chosen by default if no other provider meets the criteria specified. `default_ttl` is the default TTL value that will be used.
 
 All member variables defined in the OpenmixApplication handler object are available in the `init` and `onRequest` functions via the `settings` object. For example, the default ttl is available by referring to the `settings.default_ttl` variable.
 
-The `init` handler function begins at line 73. The `init` handler accepts one argument that contains the settings defined in the application handler. The `init` handler function calls the `do_init` function on line 92, where the work for initialization is actually contained. 
+The `init` handler function begins at line 75. The `init` handler accepts one argument that contains the settings defined in the application handler. The `init` handler function calls the `do_init` function on line 94, where the work for initialization is actually contained. 
 
 ```javascript
 this.do_init = function(config) {
-    var i = aliases.length;
+    var i = aliases.length,
+        alias;
 
     while (i --) {
-        config.requireProvider(aliases[i]);
+        alias = aliases[i];
+        config.requireProvider(alias);
+        settings.providers[alias].padding = settings.providers[alias].padding || 0;
     }
 };
 ```
@@ -117,24 +120,27 @@ as efficiently as possible.
 
 The `onRequest` method takes 2 arguments:
 
-- `$request`, a `Request` object
-- `$response`, a `Response` object
+- `request`, a `Request` object
+- `response`, a `Response` object
 
-The first thing the `onRequest` method does, on line 110, is obtain the availability for all of the platforms by calling:
+The first thing the `onRequest` method does, on line 112, is obtain the availability for all of the platforms by calling:
 
 ```javascript
-var avail = request.getProbe('avail'),
+var dataAvail = request.getProbe('avail')
 ```
 
-This function call returns an object that contains the RUM availability of each provider configured for the application. Providers with availability that falls below the availability threshold, specified in the `availability_threshold` variable on line 31, are filtered from the list of providers able for selection in the decision.
+This function call returns an object that contains the RUM availability of each provider configured for the application. Providers with availability that falls below the availability threshold, specified in the `availability_threshold` variable on line 33, are filtered from the list of providers able for selection in the decision.
 
 The filtering of available providers is done in the `filter_candidates` function:
 
 ```javascript
-function filter_candidates(candidate, alias) {
+
+function filterCandidates(candidate, alias) {
     var provider = settings.providers[alias];
     // Considered only available providers in the provider countries/markets/asn
     return (candidate.avail !== undefined && candidate.avail >= settings.availability_threshold)
+        && provider !== undefined
+        && (provider.except_country === undefined || provider.except_country.indexOf(request.country) === -1)
         && (provider.countries === undefined || provider.countries.indexOf(request.country) !== -1)
         && (provider.markets === undefined || provider.markets.indexOf(request.market) !== -1)
         && (provider.asns === undefined || provider.asns.indexOf(request.asn) !== -1);
@@ -168,8 +174,8 @@ network, keyed by provider alias.  It might look something like this
 The first thing the application does with the round-trip time probe values is filter out any providers that don't have an RTT value and filter out any providers returned from the `getProbe` call that we don't have specified in our `providers` array. This defensive programming allows us to add or remove providers from the application or Openmix configuration without unwanted side-effects. If a provider is selected that is not configured in the application, it may trigger a [Fallback](#fallbacks).
 
 ```javascript
-candidates = join_objects(candidates, request.getProbe('http_rtt'), 'http_rtt');
-candidate_aliases = Object.keys(candidates);
+candidates = intersectObjects(candidates, dataRtt, 'http_rtt');
+candidateAliases = Object.keys(candidates);
 ```
 
 The application does a check to see if only one provider has an RTT value. If so, it sets a variable with that provider rather than doing additional processing. The code sets the desired provider and the TTL for the response. 
@@ -177,43 +183,45 @@ The application does a check to see if only one provider has an RTT value. If so
 The response also sets the reason code for the response. The reason code is a code that is logged along with the response that allows for debugging information. It can be accessed through the Openmix logs to provide visibility into the reason for a decision. The reason code is not returned as part of the response and is only used for logging and analysis in the Openmix platform.
 
 ```javascript
-if (candidate_aliases.length === 1) {
-    decision_provider = candidate_aliases[0];
-    decision_reasons.push(all_reasons.optimum_server_chosen);
-    decision_ttl = decision_ttl || settings.default_ttl;
+if (candidateAliases.length === 1) {
+    decisionProvider = candidateAliases[0];
+    decisionReasons.push(allReasons.optimum_server_chosen);
+    decisionTtl = decisionTtl || settings.default_ttl;
 }
 ```
 
-**Question:** How do we know it selected code 'A' with the code on line 178?
+**Question:** How do we know it selected code 'A' with the code on line 180?
 
-**Answer:** It's what's specified in the `all_reasons` object at key `optimum_server_chosen`.
+**Answer:** It's what's specified in the `allReasons` object at key `optimum_server_chosen`.
 
-If there is more than 1 provider returned, the application chooses the provider with the best performance. It calls the `get_lowest` function which returns the provider with the lowest round-trip time. 
+If there is more than 1 provider returned, the application chooses the provider with the best performance. It calls the `getLowest` function which returns the provider with the lowest round-trip time. 
 
 ```javascript
-else if (candidate_aliases.length !== 0) {
-    decision_provider = get_lowest(candidates, 'http_rtt');
-    decision_reasons.push(all_reasons.optimum_server_chosen);
-    decision_ttl = decision_ttl || settings.default_ttl;
+else if (candidateAliases.length !== 0) {
+    // Apply padding to rtt scores
+    addRttPadding(candidates);
+    decisionProvider = getLowest(candidates, 'http_rtt');
+    decisionReasons.push(allReasons.optimum_server_chosen);
+    decisionTtl = decisionTtl || settings.default_ttl;
 }
 ```
 
-The application then deals with the case where there are no providers with RTT data. The code below chooses the default provider configured for the application on line 66. It also sets the ttl to be the value used when an error occurs and sets the reason code to the value for `all_reasons.no_available_servers` so that the logs reflect why the fallback was returned..
+The application then deals with the case where there are no providers with RTT data. The code below chooses the default provider configured for the application on line 68. It also sets the ttl to be the value used when an error occurs and sets the reason code to the value for `allReasons.no_available_servers` so that the logs reflect why the fallback was returned..
 
 ```javascript
-if (decision_provider === '') {
-    decision_provider = settings.default_provider;
-    decision_ttl = decision_ttl || settings.error_ttl;
-    decision_reasons.push(all_reasons.no_available_servers);
-}
+if (decisionProvider === '') {
+            decisionProvider = settings.default_provider;
+            decisionTtl = decisionTtl || settings.error_ttl;
+            decisionReasons.push(allReasons.no_available_servers);
+        }
 ```
 
 Finally, the application sets the response values with the variables that were set during processing. The `response.respond` method specifies the provider key and the CNAME for the response. Similarly, the `response.setTTL` and `response.setReasonCode` functions set the corresponding values for the response.
 
 ```javascript
-response.respond(decision_provider, override_cname + settings.providers[decision_provider].cname);
-response.setTTL(decision_ttl);
-response.setReasonCode(decision_reasons.join(','));
+response.respond(decisionProvider, cnameOverride + settings.providers[decisionProvider].cname);
+response.setTTL(decisionTtl);
+response.setReasonCode(decisionReasons.join(','));
 ```
 
 That's the basic "Performance with Availability Threshold" app, the basis for
