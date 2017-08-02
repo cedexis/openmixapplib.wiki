@@ -566,22 +566,18 @@ fusion = {
 
 ## Sonar
 
-Sonar is an availability check which can be enabled in the provider configuration. Once enabled, Sonar data is retrieved for the Openmix application through Fusion with the `request.getData()` function called with 'fusion' as the parameter. The data is retrieved as a JSON object which can be parsed by the application.
+Sonar is a synthetic availability check which can be enabled in the platform configuration. Once enabled, Sonar data is retrieved for the Openmix application with the `request.getData()` function called with 'sonar' as the parameter. The data is retrieved as a JSON object which can be parsed by the application.
 
 ### Retrieving Data
 
 ```javascript
 function onRequest(request, response) {
     ...
-    var sonar = request.getData('fusion');
+    var sonar = request.getData('sonar');
 
     // sonar = {
-    //     'provider_1': 
-    //         'health_score': {
-    //             'unit': "0-5",
-    //             'value': 5
-    //         }
-    //     }, 
+    //     'provider_1': { 'avail': 1 },
+    //     'provider_2': { 'avail': 0 }, 
     //     ...
     // }  
 }
@@ -589,15 +585,12 @@ function onRequest(request, response) {
 
 ### Data Format
 
-The Fusion feed can be of any JSON format as dictated by the Fusion recipe. However, there is a common format that Fusion feeds can use in order to be compatible across multiple feeds. 
+The object returned from request.getData('sonar') contains the Sonar value for each provider. If a provider does not have Sonar enabled, the provider will not be included in the object. The value for the avialablity check will be an integer of value 0 for "down" or 1 for "up".
 
 ```javascript
 {
-    'provider_name':
-        'health_score': {
-            'unit': "0-5",
-            'value': 5
-        }
+    'provider_name': {
+        'avail': 1
     }, 
     ...
 }  
