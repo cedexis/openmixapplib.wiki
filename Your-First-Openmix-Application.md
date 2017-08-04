@@ -89,7 +89,7 @@ default_provider: 'foo',
 default_ttl: 90,
 ```
 
-Line  is an array of data objects that define the providers that are available to use in the Openmix application. In the providers array, the property name, such as 'foo', defines the name of the provider to which the application can refer. Each provider includes a 'cname' property that specifies the cname that will be used for the Openmix decision if the provider is chosen. 
+At the top is an array of data objects that define the providers that are available to use in the Openmix application. In the providers array, the property name, such as 'foo', defines the name of the provider to which the application can refer. Each provider includes a 'cname' property that specifies the cname that will be used for the Openmix decision if the provider is chosen. 
 
 The following lines define three more variables `availability_threshold`, `default_provider` and `default_ttl`. 
 `availability_threshold` is the availability below which a provider is not considered a candidate for selection. `default_provider` is the provider that will be chosen by default if no other provider meets the criteria specified. `default_ttl` is the default TTL value that will be used.
