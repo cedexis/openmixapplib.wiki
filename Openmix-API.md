@@ -84,7 +84,7 @@ config.requireProvider('provider_alias');
 
 * **hosts** - *(string)* - Hosts that should be allowed to access the application via [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Access_control_CORS). 
 
-The hosts are specified in a comma separated list, including protocol, or wildcard ('*') for all source hosts to be able to access the application endpoint. 
+The hosts are specified in a comma separated list, including protocol, or wildcard ('*') for all source hosts to be able to access the application endpoint. It should be in the init(config) function. 
 
 ```javascript
 config.enableCors('http://www.mydomain.com');
