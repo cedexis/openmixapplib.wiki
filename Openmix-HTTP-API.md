@@ -141,7 +141,7 @@ Note: Use of secure keys requires calling the Openmix application API using TLS.
 
 For information on turning on Secure Keys for an Openmix application, please refer to the [Openmix](https://portal.cedexis.com/static/help/openmix.html) topic in the [User Guide](https://portal.cedexis.com/static/help/index.html). 
 
-Secured Openmix applications use Basic Authentication over TLS. Calling via plain HTTP will result in no response being returned. The key and secret are used as the username and password, respectively. 
+Secured Openmix applications use [Basic Authentication](https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication) over TLS. Calling via plain HTTP will result in no response being returned. The key and secret are used as the username and password, respectively. 
 
 Usage:
 
