@@ -133,6 +133,21 @@ The debug object contains the following properties:
 For more information about the geo values and other properties, please refer to the [[Openmix API|Openmix-API]].
 
 
+## Authentizcation and Secure Keys
+
+The HTTP endpoints can be set to use basic authentication and require that a key be provided. This can be used to ensure that no other user agent is able to calls the Openmix application API endpoint. 
+
+Note: Use of secure keys requires calling the Openmix application API using TLS. This ensures that your credentials are not leaked to external intermediaries. 
+
+For information on turning on Secure Keys for an Openmix application, please refer to the [Openmix](https://portal.cedexis.com/static/help/openmix.html) topic in the [User Guide](https://portal.cedexis.com/static/help/index.html). 
+
+Secured Openmix applications use Basic Authentication over TLS. Calling via plain HTTP will result in no response being returned. The key and secret are used as the username and password, respectively. 
+
+Usage:
+
+    curl -v -u test_key:d6276c72-64f6-4657-83a2-07136af3dcce https://hopx.cedexis.com/zones/1/customers/0/apps/1/decision
+
+
 ## Optional Parameters
 
 The HTTP endpoint has extended features over and above that of its DNS counterpart. These features provide greater visibility into the application response and to send additional data to the Openmix applications.
