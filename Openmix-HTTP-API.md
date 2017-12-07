@@ -133,7 +133,7 @@ The debug object contains the following properties:
 For more information about the geo values and other properties, please refer to the [[Openmix API|Openmix-API]].
 
 
-## Authentizcation and Secure Keys
+## Authentication and Secure Keys
 
 The HTTP endpoints can be set to use basic authentication and require that a key be provided. This can be used to ensure that no other user agent is able to calls the Openmix application API endpoint. 
 
