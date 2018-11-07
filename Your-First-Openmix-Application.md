@@ -2,7 +2,7 @@
 
 This page describes a quick and easy way to create a working application
 by building on the examples in this library. Although this is meant as a basic
-walk through, some experience with javaScript or a similar language will be useful.
+walk through, some experience with JavaScript or a similar language will be useful.
 
 For an in-depth look at writing Openmix applications from scratch, check out
 [[Writing Openmix Applications|Writing-Openmix-Applications]].
