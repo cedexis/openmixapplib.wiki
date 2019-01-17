@@ -61,6 +61,28 @@ function onRequest(request, response) {
 }
 ```
 
+**onFusion(provider, fusion_data)**
+
+This onFusion function when new fusion data is available, and can be used to maintain fusion data in memory, amortizing parse costs across requests.  Defining this function is optional.
+
+* **provider** - *(String)* - The provider whose fusion data changed.
+* **fusion_data** - *(String)* - The fusion data.
+
+In the following example, the global variable `fusion_cache` has the same content
+as the request variable `fusion_local`.
+``` javascript
+var fusion_cache = {};
+function onFusion(provider, fusion_data) {
+    fusion_cache[provider] = fusion_data;
+}
+
+function onRequest(request, response) {
+    var fusion_local = JSON.parse(request.getData('fusion'));
+    // fusion_local == fusion_global
+    ...
+}
+```
+
 ## Configuration
 
 The Configuration object is used to define the input requirements of the application and the response profiles. This information is used by the worker during initialization. The worker will place an application in fallback mode if it cannot provide the input required by the application.
