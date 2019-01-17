@@ -63,7 +63,7 @@ function onRequest(request, response) {
 
 **onFusion(provider, fusion_data)**
 
-This onFusion function when new fusion data is available, and can be used to maintain fusion data in memory, amortizing parse costs across requests.  Defining this function is optional.
+This function is called when new fusion data is available, and can be used to maintain fusion data in memory, amortizing parse costs across requests.  Defining this function is optional.
 
 * **provider** - *(String)* - The provider whose fusion data changed.
 * **fusion_data** - *(String)* - The fusion data.
