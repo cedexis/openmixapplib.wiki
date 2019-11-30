@@ -69,17 +69,37 @@ This function is called when new fusion data is available, and can be used to ma
 * **fusion_data** - *(String)* - The fusion data.
 
 In the following example, the global variable `fusion_cache` has the same content
-as the request variable `fusion_local`.
-``` javascript
+as the request variable `fusion_local`. A helper function called `parseFusionData` is used.
+
+```javascript
 var fusion_cache = {};
 function onFusion(provider, fusion_data) {
     fusion_cache[provider] = fusion_data;
 }
 
 function onRequest(request, response) {
-    var fusion_local = JSON.parse(request.getData('fusion'));
+    var fusion_local = parseFusionData(request.getData('fusion'));
     // fusion_local == fusion_global
     ...
+}
+
+// Fusion data is provided as an object mapping Fusion provider
+// alias to a string. In this example, the strings are expected
+// to be JSON-formatted.
+function parseFusionData(data) {
+    var keys = Object.keys(data),
+        i = keys.length,
+        key;
+    while (i--) {
+        key = keys[i];
+        try {
+            data[key] = JSON.parse(data[key]);
+        }
+        catch (e) {
+            delete data[key];
+        }
+    }
+    return data;
 }
 ```
 
