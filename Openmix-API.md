@@ -136,6 +136,38 @@ or
 config.enableCors('*');
 ```
 
+**enableBaselines(flag)** - **(HTTP/DNS)**
+
+* **flag** - *(bool)* - Flag for enabling Baselines feature (default arg is set to true).
+
+Makes the Baselines probe data for the specified application instance available.
+
+These Baselines data/scores can be used in case RTT scores are less than them.
+
+```javascript
+config.enableBaselines(true);
+```
+or
+```javascript
+config.enableBaselines();
+```
+
+**enableProximityData(flag)** - **(DNS)**
+
+* **flag** - *(bool)* - Flag for enabling Static-Proximity feature (default arg is set to true).
+
+Makes the Static-Proximity probe data for the specified application instance available.
+
+The Static-Proximity data are actual pre-calculated distances, with latitude and longitude, between platforms and user's location.
+
+```javascript
+config.enableProximityData(true);
+```
+or
+```javascript
+config.enableProximityData();
+```
+
 ## Request
 
 The Request object provides information about the current DNS request. 
@@ -522,6 +554,7 @@ The following probe values are available:
 | HTTP Throughput | http_kbps | Integer |  Throughput in KBPS for large objects, generally 100KB |
 | HTTP Video Response Time | video_rtt | Integer |  Response time of the delivered video chunks, if the Radar tag is configured to collect Video Playback data |
 | HTTP Video Throughput | video_kbps | Integer |  Throughput in KBPS of the delivered video chunks, if the Radar tag is configured to collect Video Playback data |
+| DNS Static Proximity Distances | proximity_dist | Integer |  Distances calculated as scores based on lat-long between platforms and lat-long of user |
 
 
 ### Data Format
