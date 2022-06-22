@@ -144,6 +144,8 @@ Makes the Static-Proximity probe data for the specified application instance ava
 
 The Static-Proximity data are actual pre-calculated distances, with latitude and longitude, between platforms and user's location.
 
+Be cautious while using them, because not all platforms include GEO information. All platforms in "Cloud Computing" and "Cloud Storage" categories do include GEO information.
+
 ```javascript
 config.enableProximityData(true);
 ```
