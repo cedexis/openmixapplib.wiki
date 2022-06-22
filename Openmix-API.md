@@ -136,22 +136,6 @@ or
 config.enableCors('*');
 ```
 
-**enableBaselines(flag)** - **(HTTP/DNS)**
-
-* **flag** - *(bool)* - Flag for enabling Baselines feature (default arg is set to true).
-
-Makes the Baselines probe data for the specified application instance available.
-
-These Baselines data/scores can be used in case RTT scores are less than them.
-
-```javascript
-config.enableBaselines(true);
-```
-or
-```javascript
-config.enableBaselines();
-```
-
 **enableProximityData(flag)** - **(DNS)**
 
 * **flag** - *(bool)* - Flag for enabling Static-Proximity feature (default arg is set to true).
